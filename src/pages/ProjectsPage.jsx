@@ -24,7 +24,7 @@ export default function ProjectsPage() {
         <h2 id="project-gallery-title">Project gallery</h2>
         <ProjectGallery photos={galleryPhotos} />
         <div className="projects-page-quote">
-          <a className="text-link" href={contact.whatsappHref}>
+          <a className="text-link" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
             <span>{contact.quoteLabel}</span><span className="button-arrow" aria-hidden="true">↗</span>
           </a>
         </div>

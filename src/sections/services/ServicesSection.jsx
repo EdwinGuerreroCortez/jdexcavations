@@ -29,7 +29,7 @@ function ServiceCard({ id, slot, icon, summary, title = serviceById[id].name }) 
         </span>
       </summary>
       <div className="service-card-details">
-        <a href={contact.whatsappHref}>{contact.quoteLabel} <span aria-hidden="true">↗</span></a>
+        <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">{contact.quoteLabel} <span aria-hidden="true">↗</span></a>
       </div>
     </details>
   )

@@ -24,7 +24,7 @@ export default function ServicesPage() {
           <p className="eyebrow">{contact.area}</p>
           <h1 id="service-page-title">Excavation &amp;<br /><span>Underground Services</span></h1>
           <p className="services-page-lead">Construction and underground utility work for commercial, municipal, and infrastructure projects in the Dallas area.</p>
-          <a className="button button--yellow" href={contact.whatsappHref}>
+          <a className="button button--yellow" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
             {contact.quoteLabel} <span className="button-arrow" aria-hidden="true">↗</span>
           </a>
         </div>

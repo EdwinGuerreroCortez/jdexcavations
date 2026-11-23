@@ -78,7 +78,7 @@ export default function CoverageSection() {
         <div className="coverage-cta" data-reveal>
           <div className="coverage-cta-title"><InterfaceIcon name="hardhat" /><h2>Ready to start your project?</h2></div>
           <p>Tell us what you need and get a free quote.</p>
-          <a className="button button--yellow coverage-quote" href={contact.whatsappHref}>{contact.quoteLabel} <InterfaceIcon name="arrow" /></a>
+          <a className="button button--yellow coverage-quote" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">{contact.quoteLabel} <InterfaceIcon name="arrow" /></a>
         </div>
       </div>
       <CatalogDialog dialogRef={dialog} title={selection?.label ?? contact.quoteLabel} onClose={() => setSelection(null)}>
@@ -87,7 +87,7 @@ export default function CoverageSection() {
             ? 'Share your job site address and the work you need so we can prepare your quote.'
             : 'Tell us where the project is and what you need done so we can prepare your quote.'}
         </p>
-        <a className="button button--yellow coverage-quote" href={contact.whatsappHref}>{contact.quoteLabel} <InterfaceIcon name="arrow" /></a>
+        <a className="button button--yellow coverage-quote" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">{contact.quoteLabel} <InterfaceIcon name="arrow" /></a>
       </CatalogDialog>
     </section>
   )

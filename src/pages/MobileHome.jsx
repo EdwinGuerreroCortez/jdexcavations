@@ -34,7 +34,7 @@ function MobileHero() {
         </div>
       </div>
       <div className="mobile-hero-actions">
-        <a className="mobile-action" href={contact.whatsappHref}>{contact.quoteLabel} <MobileIcon name="arrow" /></a>
+        <a className="mobile-action" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">{contact.quoteLabel} <MobileIcon name="arrow" /></a>
         <a className="mobile-action mobile-action--outline" href={contact.phoneHref}>Call now <MobileIcon name="arrow" /></a>
       </div>
       <div className="mobile-hero-dots" aria-label="Hero images" role="group">
@@ -130,7 +130,7 @@ export default function MobileHome() {
           <div className="mobile-split-copy">
             <h2 id="mobile-dallas-title"><MobileIcon name="pin" /> Built for Dallas.</h2>
             <p>Excavation, tunneling and underground utility solutions.</p>
-            <a className="mobile-action mobile-action--outline" href={contact.whatsappHref}>{contact.quoteLabel} <MobileIcon name="arrow" /></a>
+            <a className="mobile-action mobile-action--outline" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">{contact.quoteLabel} <MobileIcon name="arrow" /></a>
           </div>
         </section>
       </main>

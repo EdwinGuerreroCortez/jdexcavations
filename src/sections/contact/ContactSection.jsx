@@ -14,7 +14,7 @@ export default function ContactSection() {
             <a className="button button--dark" href={contact.phoneHref}>
               <InterfaceIcon name="phone" /> Call us {contact.phone}
             </a>
-            <a className="button button--outline" href={contact.whatsappHref}>
+            <a className="button button--outline" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
               {contact.quoteLabel} <span className="button-arrow" aria-hidden="true">↗</span>
             </a>
           </div>

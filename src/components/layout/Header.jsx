@@ -15,7 +15,7 @@ export default function Header({ currentPage }) {
               </li>
             ))}
           </ul>
-          <a className="button button--yellow header-quote" href={contact.whatsappHref}>
+          <a className="button button--yellow header-quote" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
             {contact.quoteLabel} <span className="button-arrow" aria-hidden="true">↗</span>
           </a>
         </nav>
