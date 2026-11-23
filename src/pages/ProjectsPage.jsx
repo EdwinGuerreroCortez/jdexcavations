@@ -12,7 +12,7 @@ export default function ProjectsPage() {
           <div>
             <p className="eyebrow">{contact.area}</p>
             <h1 id="projects-page-title">Our <span>Projects</span></h1>
-            <p>Explore our residential trenching, underground utility, and directional boring work in the Dallas area.</p>
+            <p>Explore photos of residential trenching, underground utilities, and directional boring.</p>
           </div>
           <div className="projects-page-hero-photo" aria-hidden="true">
             <HomeMedia slot="UNDERGROUND_UTILITIES" priority />

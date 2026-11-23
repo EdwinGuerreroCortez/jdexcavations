@@ -63,6 +63,9 @@
 
 .service-catalog-card:target { border-color: var(--yellow); }
 .service-catalog-photo { aspect-ratio: 2.25; border-bottom: 1px solid #ffc40045; }
+.service-catalog-image, .service-catalog-video { display: block; width: 100%; }
+.service-catalog-image { object-fit: cover; }
+.service-catalog-video { object-fit: contain; background: #000; }
 .service-catalog-photo img { object-position: center 61%; }
 #service-trenching .service-catalog-photo img { object-position: center 73%; }
 #service-excavation .service-catalog-photo img { object-position: 72% center; }
