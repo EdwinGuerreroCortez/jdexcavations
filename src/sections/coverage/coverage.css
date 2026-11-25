@@ -150,7 +150,7 @@
 }
 
 .coverage-panel--projects .coverage-options { margin-bottom: clamp(10px, 1.6vw, 31px); }
-.coverage-photo img { object-position: center 86%; }
+.coverage-photo img { object-position: center 22%; }
 
 .coverage-cta {
   display: grid;

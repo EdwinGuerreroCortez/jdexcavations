@@ -5,7 +5,7 @@ import { contact, services, servicesPath } from '../../data/site.js'
 import './services.css'
 
 const featuredServices = [
-  { id: 'boring', slot: 'DIRECTIONAL_BORING', icon: 'fleet', summary: 'Create underground utility paths with minimal surface disruption.' },
+  { id: 'boring', slot: 'BORING_SERVICE', icon: 'fleet', summary: 'Create underground utility paths with minimal surface disruption.' },
   { id: 'trenching', slot: 'UTILITY_TRENCHING', icon: 'pipe', title: 'Trenching', summary: 'Cut trenches for utility lines, drainage and underground installations.' },
   { id: 'excavation', slot: 'EXCAVATION', icon: 'fleet', summary: 'Move earth and prepare sites for commercial and infrastructure work.' },
   { id: 'pipe', slot: 'UNDERGROUND_UTILITIES', icon: 'layers', title: 'Pipe Rehabilitation', summary: 'Repair or upgrade underground pipes to restore reliable flow.' },

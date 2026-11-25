@@ -6,13 +6,13 @@ import { contact, equipment, projectsPath, services, servicesPath } from '../dat
 import '../styles/mobile-home.css'
 
 const slides = [
-  { slot: 'HERO_BACKGROUND', title: 'Excavation' },
-  { slot: 'DIRECTIONAL_BORING', title: 'Directional boring' },
+  { slot: 'HERO_BACKGROUND', title: 'Directional boring' },
+  { slot: 'JCB_EQUIPMENT', title: 'Excavation' },
   { slot: 'RESIDENTIAL_TRENCHING', title: 'Utility trenching' },
 ]
 
 const featuredServices = [
-  { id: 'boring', slot: 'DIRECTIONAL_BORING' },
+  { id: 'boring', slot: 'BORING_SERVICE' },
   { id: 'excavation', slot: 'EXCAVATION' },
   { id: 'trenching', slot: 'UTILITY_TRENCHING' },
   { id: 'pipe', slot: 'UNDERGROUND_UTILITIES', title: 'Pipe Rehabilitation' },
@@ -126,7 +126,7 @@ export default function MobileHome() {
           <div><h2 id="mobile-values-title">Safety. Quality.<br />Commitment.</h2><p>Experienced crews. Reliable execution.</p></div>
         </section>
         <section id="contact" className="mobile-dallas mobile-split" data-mobile-section aria-labelledby="mobile-dallas-title">
-          <HomeMedia slot="UNDERGROUND_UTILITIES" className="mobile-split-photo" />
+          <HomeMedia slot="COVERAGE_CREW" className="mobile-split-photo" />
           <div className="mobile-split-copy">
             <h2 id="mobile-dallas-title"><MobileIcon name="pin" /> Built for Dallas.</h2>
             <p>Excavation, tunneling and underground utility solutions.</p>

@@ -48,7 +48,7 @@
   border-radius: clamp(10px, 1.45vw, 18px);
 }
 
-[data-project="RESIDENTIAL_TRENCHING"] .featured-project-media img { object-position: center 82%; }
+[data-project="RESIDENTIAL_TRENCHING"] .featured-project-media img { object-position: center 22%; }
 [data-project="UNDERGROUND_UTILITIES"] .featured-project-media img { object-position: center 54%; }
 [data-project="DIRECTIONAL_BORING"] .featured-project-media img { object-position: 35% center; }
 

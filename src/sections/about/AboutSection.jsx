@@ -12,13 +12,13 @@ export default function AboutSection() {
   return (
     <section id="about" className="company-about section" aria-labelledby="about-title" tabIndex={-1}>
       <div className="company-about-backdrop" aria-hidden="true">
-        <HomeMedia slot="HERO_BACKGROUND" className="company-about-background" />
+        <HomeMedia slot="ABOUT_BACKGROUND" className="company-about-background" />
       </div>
       <div className="container company-about-grid">
         <div className="company-about-visual" data-reveal>
           <div className="company-about-photo-stage">
             <div className="company-about-frame">
-              <HomeMedia slot="UNDERGROUND_UTILITIES" className="company-about-photo" />
+              <HomeMedia slot="ABOUT_CREW" className="company-about-photo" />
             </div>
           </div>
         </div>

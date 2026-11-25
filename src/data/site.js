@@ -30,7 +30,7 @@ export function navigationHref(id, currentPage) {
 }
 
 export const equipment = [
-  { name: 'JCB Excavators', slot: 'EXCAVATION', description: 'Powerful and versatile excavators for digging, trenching and site work.' },
+  { name: 'JCB Excavators', slot: 'JCB_EQUIPMENT', description: 'Powerful and versatile excavators for digging, trenching and site work.' },
   { name: 'Vermeer D20x22', slot: 'ABOUT_EQUIPMENT', description: 'Directional drilling equipment for efficient, low-impact utility installation.' },
   { name: 'Construction Equipment' },
 ]

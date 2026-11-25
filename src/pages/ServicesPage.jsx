@@ -5,7 +5,7 @@ import { utilityPhotos } from '../data/utilityPhotos.js'
 import '../styles/services-page.css'
 
 const servicePhotos = {
-  boring: 'DIRECTIONAL_BORING',
+  boring: 'BORING_SERVICE',
   trenching: 'UTILITY_TRENCHING',
   excavation: 'EXCAVATION',
   pipe: 'UNDERGROUND_UTILITIES',

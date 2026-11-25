@@ -72,7 +72,7 @@ export default function CoverageSection() {
               <span className="coverage-count">{projectTypes.length} categories</span>
             </div>
             <OptionList items={projectTypes} onSelect={(label) => setSelection({ label, isCounty: false })} />
-            <HomeMedia slot="EXCAVATION" className="coverage-photo" />
+            <HomeMedia slot="COVERAGE_CREW" className="coverage-photo" />
           </div>
         </div>
         <div className="coverage-cta" data-reveal>
