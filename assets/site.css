@@ -200,9 +200,11 @@ footer{padding-bottom:110px}@media(min-width:960px){footer{padding-bottom:56px}}
 /* ===== motion system v3.4 — one easing, short durations, transform/opacity only ===== */
 :root{--ease:cubic-bezier(.22,.61,.36,1);--t:950ms}
 .rec:before{animation:none!important}
-html.anim :is(.reveal,.rv).in{animation:content-in var(--t) var(--ease)}
+html.anim :is(.reveal,.rv).in{animation:content-in var(--t) var(--ease) backwards;animation-delay:calc(var(--d,0)*75ms)}
 @keyframes content-in{from{opacity:.82;translate:0 12px}to{opacity:1;translate:0 0}}
 html.anim section :is(h1,h2,h3).in{animation:section-title-in 1100ms ease-in-out}
+html.anim .hero h1.in:has(.row){animation:none}
+html.anim .hero h1.in .row{animation:section-title-in 1100ms ease-in-out backwards;animation-delay:calc(var(--d,0)*90ms)}
 @keyframes section-title-in{from{opacity:.78;translate:0 26px}to{opacity:1;translate:0 0}}
 /* hero entrance (on load) */
 html.anim .hero picture img{animation:kb 9s var(--ease) both}
@@ -232,6 +234,8 @@ html.anim .band.in:before{animation:band-stripe-in 1200ms var(--ease)}
 /* mobile drawer slide */
 @media(max-width:959px){.drawer{display:block;position:absolute;left:0;right:0;top:100%;background:#0f1012f7;backdrop-filter:blur(10px);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity 350ms var(--ease),transform 350ms var(--ease),visibility 0s 350ms}
 .drawer.open{opacity:1;visibility:visible;transform:none;transition:opacity 350ms var(--ease),transform 350ms var(--ease)}}
+/* filters: re-entry of visible items */
+html.anim .masonry a.swap{animation:content-in 650ms var(--ease) backwards;animation-delay:calc(var(--d,0)*60ms)}
 /* lightbox fade/scale */
 .lb{display:flex;opacity:0;visibility:hidden;transition:opacity 350ms var(--ease),visibility 0s 350ms}
 .lb.open{opacity:1;visibility:visible;transition:opacity 350ms var(--ease)}

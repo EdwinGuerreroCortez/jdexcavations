@@ -5,9 +5,13 @@ window.__mo=1;const H=document.documentElement,anim=H.classList.contains('anim')
 // stagger indexes
 const idx=(sel)=>document.querySelectorAll(sel).forEach(p=>[...p.children].forEach((c,i)=>c.style.setProperty('--d',Math.min(i,8))));
 idx('.hero .wrap');idx('.phero .wrap');idx('.depth');
+document.querySelectorAll('.hero h1 .row').forEach((row,index)=>row.style.setProperty('--d',index));
 // tag scroll-reveal targets
-const T='.lead:not(.hero .lead):not(.phero .lead),.pillar,.svc,.eq,.srow,.step,.counties li,.types span,.info-list>*,.f-grid>*,.facts>div,.checks li,.band .wrap>:last-child,.card,.about-img,.vid,.radar';
-if(anim)document.querySelectorAll(T).forEach(el=>{if(!el.closest('.hero,.phero'))el.classList.add('rv')});
+const T='.lead:not(.hero .lead):not(.phero .lead),.pillar,.svc,.eq,.gal>a,.masonry>a,.srow,.step,.counties li,.types span,.info-list>*,.f-grid>*,.facts>div,.checks li,.band .wrap>:last-child,.card,.about-img,.vid,.radar';
+if(anim){
+  document.querySelectorAll(T).forEach(el=>{if(!el.closest('.hero,.phero'))el.classList.add('rv')});
+  idx('.pillars,.svc-grid,.equip,.gal,.masonry,.slist,.steps,.counties,.types,.info-list,.f-grid,.facts,.checks,.band .wrap');
+}
 const count=el=>{const n=+el.dataset.count;if(!anim||!n){return}const t0=performance.now(),D=900;const step=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)};
 if(anim&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(entries=>entries.forEach(({isIntersecting,target})=>{
@@ -32,7 +36,19 @@ const fb=document.querySelectorAll('.filters button'),items=document.querySelect
 fb.forEach(b=>b.addEventListener('click',()=>{
   fb.forEach(x=>x.setAttribute('aria-pressed',x===b));
   const category=b.dataset.f;
-  items.forEach(item=>{item.hidden=category!=='all'&&item.dataset.c!==category});
+  const visible=[];
+  items.forEach(item=>{
+    item.hidden=category!=='all'&&item.dataset.c!==category;
+    item.classList.remove('swap','rv');
+    if(!item.hidden)visible.push(item);
+  });
+  if(anim&&visible.length){
+    void visible[0].offsetWidth;
+    visible.forEach((item,index)=>{
+      item.style.setProperty('--d',Math.min(index,8));
+      item.classList.add('swap');
+    });
+  }
 }));
 // lightbox
 const lb=document.querySelector('.lb');if(lb){const li=lb.querySelector('img'),lp=lb.querySelector('p');
