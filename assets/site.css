@@ -151,8 +151,6 @@ footer{background:#0a0a0b;border-top:1px solid #ffffff12;padding:56px 0 120px;co
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:90;background:#000e;display:none;align-items:center;justify-content:center;padding:20px}.lb.open{display:flex}.lb img{max-height:82vh;width:auto;border-radius:10px}.lb p{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff;font-weight:700}
 .lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--hv);font-size:24px;font-weight:800;cursor:pointer}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 .srow.dark{background:var(--graphite);border-color:var(--line)}.srow.dark h3{color:#fff}.srow.dark p{color:#a9acb2}.srow.dark .no{color:var(--hv)}
 .srow:target{outline:3px solid var(--hv);outline-offset:3px}
 .srow{scroll-margin-top:90px}
@@ -200,25 +198,23 @@ footer{padding-bottom:110px}@media(min-width:960px){footer{padding-bottom:56px}}
 @media(prefers-reduced-motion:reduce){.fe-badge,.fe-badge img{animation:none}}
 
 /* ===== motion system v3.4 — one easing, short durations, transform/opacity only ===== */
-:root{--ease:cubic-bezier(.22,.61,.36,1);--t:600ms}
+:root{--ease:cubic-bezier(.22,.61,.36,1);--t:950ms}
 .rec:before{animation:none!important}
-.reveal{opacity:1;transform:none;transition:none}
-html.anim .reveal:not(.in),html.anim .rv:not(.in){opacity:0;transform:translateY(22px)}
-html.anim .reveal,html.anim .rv{transition:opacity var(--t) var(--ease),transform var(--t) var(--ease);transition-delay:calc(var(--d,0)*75ms)}
-html.anim .rv-t:not(.in){clip-path:inset(0 0 100% 0);transform:translateY(18px)}
-html.anim .rv-t{transition:clip-path 700ms var(--ease),transform 700ms var(--ease);transition-delay:calc(var(--d,0)*75ms)}
-html.anim .rv-t.in{clip-path:inset(0 0 -10% 0)}
+html.anim :is(.reveal,.rv).in{animation:content-in var(--t) var(--ease)}
+@keyframes content-in{from{opacity:.82;translate:0 12px}to{opacity:1;translate:0 0}}
+html.anim section :is(h1,h2,h3).in{animation:section-title-in 1100ms ease-in-out}
+@keyframes section-title-in{from{opacity:.78;translate:0 26px}to{opacity:1;translate:0 0}}
 /* hero entrance (on load) */
-html.anim .hero picture img{animation:kb 7s var(--ease) both}
+html.anim .hero picture img{animation:kb 9s var(--ease) both}
 @keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
-html.anim .hero .wrap>*:not(h1),html.anim .hero h1 .row,html.anim .phero .wrap>*{animation:up 650ms var(--ease) both;animation-delay:calc(120ms + var(--d,0)*90ms)}
+html.anim :is(.hero,.phero) .wrap>*:not(h1){animation:up var(--t) var(--ease) both;animation-delay:calc(120ms + var(--d,0)*90ms)}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-html.anim .depth span{animation:up 500ms var(--ease) both;animation-delay:calc(500ms + var(--d,0)*90ms)}
+html.anim .depth span{animation:up 750ms var(--ease) both;animation-delay:calc(500ms + var(--d,0)*90ms)}
 /* strata + caution stripes: one-time lateral sweep */
-html.anim .strata{transform-origin:left;transition:transform 900ms var(--ease)}
-html.anim .strata:not(.in){transform:scaleX(0)}
-html.anim .band:before{transition:transform 900ms var(--ease)}
-html.anim .band:not(.in):before{transform:translateX(-100%)}
+html.anim .strata.in{transform-origin:left;animation:strata-in 1200ms var(--ease)}
+@keyframes strata-in{from{scale:0 1}to{scale:1}}
+html.anim .band.in:before{animation:band-stripe-in 1200ms var(--ease)}
+@keyframes band-stripe-in{from{translate:-100% 0}to{translate:0 0}}
 /* hover / focus */
 .svc,.eq,.srow,.gal a,.masonry a,.card,.pillar,.step{transition:transform 350ms var(--ease),box-shadow 350ms var(--ease)}
 .svc:hover,.eq:hover,.srow:hover,.gal a:hover,.masonry a:hover,.svc:focus-visible,.gal a:focus-visible,.masonry a:focus-visible{transform:translateY(-4px);box-shadow:0 16px 36px #0006}
@@ -236,8 +232,6 @@ html.anim .band:not(.in):before{transform:translateX(-100%)}
 /* mobile drawer slide */
 @media(max-width:959px){.drawer{display:block;position:absolute;left:0;right:0;top:100%;background:#0f1012f7;backdrop-filter:blur(10px);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity 350ms var(--ease),transform 350ms var(--ease),visibility 0s 350ms}
 .drawer.open{opacity:1;visibility:visible;transform:none;transition:opacity 350ms var(--ease),transform 350ms var(--ease)}}
-/* filters: re-entry of visible items */
-.masonry a.swap{animation:up 450ms var(--ease) both;animation-delay:calc(var(--d,0)*60ms)}
 /* lightbox fade/scale */
 .lb{display:flex;opacity:0;visibility:hidden;transition:opacity 350ms var(--ease),visibility 0s 350ms}
 .lb.open{opacity:1;visibility:visible;transition:opacity 350ms var(--ease)}

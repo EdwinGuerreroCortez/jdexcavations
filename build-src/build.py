@@ -137,7 +137,7 @@ def contact():
     opts = ''.join(f'<option>{s[0]}</option>' for s in SERVICES_ALL)
     copts = ''.join(f'<option>{c} County</option>' for c in COUNTIES)
     return f'''<section id="contact"><div class="wrap contact">
-<div class="reveal"><span class="mono kicker">06 / Contact</span><h2 style="margin-top:14px">Let’s build<br><span class="hl">something solid.</span></h2>
+<div><span class="mono kicker">06 / Contact</span><h2 style="margin-top:14px">Let’s build<br><span class="hl">something solid.</span></h2>
 <p class="lead" style="margin-top:18px">Send the details of your job and we’ll get back to you with a free quote.</p>
 <div class="info-list">
 <a href="tel:{PHONE_T}"><span class="ico">{I['phone']}</span><span><small>Call us</small><b>{PHONE_D}</b></span></a>
@@ -184,7 +184,7 @@ def home():
 
 <section class="light" id="about"><div class="wrap about">
 <div class="about-img reveal">{img('crew-trench', 'Two JD Excavation crew members working beside a residential trench')}<span class="tag mono">Field crew · Dallas, TX</span></div>
-<div class="reveal"><span class="mono kicker">01 / About us</span><h2 style="margin-top:14px">Who we are</h2>
+<div><span class="mono kicker">01 / About us</span><h2 style="margin-top:14px">Who we are</h2>
 <p class="lead" style="margin-top:18px">JD Excavation provides construction and underground infrastructure services, focusing on safety, efficiency and customer commitment.</p>
 <p style="margin-top:14px;color:#4b4d52">From a single access hole under a slab to directional boring across a commercial site, our crews show up equipped, plan the dig, and leave the job clean.</p>
 <div class="facts"><div><b>Safety</b><span>focused</span></div><div><b>Project</b><span>commitment</span></div><div><b>Dallas, TX</b><span>service area</span></div></div>
@@ -198,7 +198,7 @@ def home():
 
 <section style="padding-top:0"><div class="wrap feature">
 <div class="vid reveal"><video autoplay muted loop playsinline preload="metadata" poster="/assets/img/slab-video-poster.webp" aria-label="Video of a slab access excavation exposing a buried pipe"><source src="/assets/video/slab-access.mp4" type="video/mp4"></video><span class="rec mono">On site</span></div>
-<div class="reveal"><span class="mono kicker">Specialty</span><h2 style="margin-top:14px">Under-slab<br>access &amp; tunneling</h2>
+<div><span class="mono kicker">Specialty</span><h2 style="margin-top:14px">Under-slab<br>access &amp; tunneling</h2>
 <p class="lead" style="margin-top:18px">Excavate tunnels beneath existing structures to reach buried plumbing and other utilities — without tearing up the floor above.</p>
 <ul class="checks"><li>Slab access points for inspection or repair</li><li>Targeted access holes to specific connections</li><li>Pit excavation at tunnel entry points</li><li>Water, sewer and gas line exposure</li></ul>
 </div></div></section>
@@ -217,7 +217,7 @@ def home():
 
 <section id="area" style="background:var(--graphite)"><div class="wrap area">
 <div class="radar reveal" role="img" aria-label="Service area map centered on Dallas with surrounding counties"><span class="sweep"></span>{pinh}</div>
-<div class="reveal"><span class="mono kicker">05 / Service area</span><h2 style="margin-top:14px">Serving Dallas<br>&amp; surrounding counties</h2>
+<div><span class="mono kicker">05 / Service area</span><h2 style="margin-top:14px">Serving Dallas<br>&amp; surrounding counties</h2>
 <ul class="counties" data-fill>{''.join(f'<li>{c} County</li>' for c in COUNTIES)}</ul>
 <p class="mono" style="margin-top:26px;color:var(--mute)">Your project type</p>
 <div class="types">{''.join(f'<span>{t}</span>' for t in TYPES)}</div>
