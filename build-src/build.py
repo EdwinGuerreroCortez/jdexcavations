@@ -110,6 +110,7 @@ SITE_SVC = [('Site Preparation','Prepare and shape the site for the next phase o
  ('Grading','Shape and level ground to meet grade and drainage requirements.','trench-pool'),
  ('Water Infrastructure','Support underground construction for water lines and related infrastructure.','plumbing-excavated')]
 SERVICES_ALL = UTIL + SITE_SVC
+TICKER = ''.join(f'<span>{s[0]}</span><i>●</i>' for s in SERVICES_ALL)  # un grupo; se duplica en el marquee (-50% = un grupo exacto)
 GALLERY = [('Residential Trenching','trench-front-yard','Utility trench and yellow caution tape in front of a house','trenching'),
  ('Underground Utilities','pipes-under-slab','White utility pipes secured with metal hangers beneath a slab','utilities'),
  ('Directional Boring','vermeer','Vermeer D20x22 directional boring machine at a job site','equipment'),
@@ -172,7 +173,7 @@ def home():
 <div class="hero-actions"><a class="btn btn-hv" href="#contact">Request a free quote {I['arrow']}</a><a class="btn btn-ghost" href="tel:{PHONE_T}">{I['phone']} Call {PHONE_D}</a></div>
 <div class="coords mono"><span>32.7767° N · 96.7970° W</span><span><b data-count="8" style="font-weight:inherit">8</b> counties served</span><span>Free estimates</span></div>
 </div></section>
-<div class="ticker" aria-hidden="true"><div>{''.join(f'<span>{s[0]}</span><i>●</i>' for s in SERVICES_ALL)*2}</div></div>
+<div class="ticker" aria-hidden="true"><div class="track"><div class="tk">{TICKER}</div><div class="tk" aria-hidden="true">{TICKER}</div></div></div>
 
 <section><div class="wrap">
 <div class="pillars reveal" data-fill>

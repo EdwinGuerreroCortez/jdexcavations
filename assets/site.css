@@ -40,12 +40,14 @@ p{margin:0}.lead{font-size:clamp(17px,2vw,20px);color:#c9cbcf;max-width:56ch}
 .depth span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding-right:10px;position:relative}.depth span:after{content:"";position:absolute;right:-2px;top:50%;width:8px;height:2px;background:#ffffff80}
 @media(min-width:960px){.depth{display:flex}}
 .coords{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute)}
-/* ticker */
+/* ticker (marquee continuo: 2 grupos idénticos, cada uno con su gap final; -50% = un grupo exacto, sin salto) */
 .ticker{background:var(--hv);color:#111;overflow:hidden;white-space:nowrap;border-block:2px solid #111}
-.ticker div{display:inline-flex;gap:38px;padding:14px 0;animation:tick 38s linear infinite;font-stretch:70%;font-weight:800;text-transform:uppercase;font-size:22px}
+.ticker .track{display:flex;width:max-content;animation:tick 38s linear infinite;will-change:transform;font-stretch:70%;font-weight:800;text-transform:uppercase;font-size:22px}
+.ticker .tk{display:flex;flex:none;align-items:center;gap:38px;padding:14px 38px 14px 0}
 .ticker i{font-style:normal;opacity:.5}
+.ticker:hover .track{animation-play-state:paused}
 @keyframes tick{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+@media(prefers-reduced-motion:reduce){.ticker .track{animation:none}.ticker{overflow-x:auto;scrollbar-width:none}.ticker::-webkit-scrollbar{display:none}.ticker .tk+.tk{display:none}}
 /* sections */
 section{padding:84px 0}.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:38px}.sec-head .mono{display:block;margin-bottom:14px}
 .light{background:var(--concrete);color:var(--ink)}.light .lead{color:#4b4d52}.light .kicker{color:#9a6c00}
@@ -236,5 +238,5 @@ html.anim .band.in:before{animation:band-stripe-in 1200ms var(--ease)}
 .lb{display:flex;opacity:0;visibility:hidden;transition:opacity 350ms var(--ease),visibility 0s 350ms}
 .lb.open{opacity:1;visibility:visible;transition:opacity 350ms var(--ease)}
 .lb img{transform:scale(.96);transition:transform 450ms var(--ease)}.lb.open img{transform:none}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}.radar .sweep:before,.ticker div,.fe-badge,.fe-badge img{animation:none!important}}
-html.anim .ticker:not(.on) div{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}.radar .sweep:before,.ticker .track,.fe-badge,.fe-badge img{animation:none!important}}
+html.anim .ticker:not(.on) .track,html.anim .ticker:not(.on):hover .track{animation-play-state:paused}
