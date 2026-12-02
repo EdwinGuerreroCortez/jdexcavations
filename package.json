@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/publish-static.mjs",
+    "build:react": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
