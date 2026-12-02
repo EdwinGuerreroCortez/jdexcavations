@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '')
 const port = Number(process.env.PORT) || 4322
-const hidden = new Set(['node_modules', '.git', '.github', 'legacy-react', 'build-src', 'scripts', 'dist'])
+const hidden = new Set(['node_modules', '.git', '.github', 'legacy-react', 'build-src', 'scripts', 'dist', 'package.json', 'package-lock.json', 'README.md'])
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
