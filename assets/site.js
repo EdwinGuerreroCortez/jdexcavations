@@ -7,10 +7,10 @@ const idx=(sel)=>document.querySelectorAll(sel).forEach(p=>[...p.children].forEa
 idx('.hero .wrap');idx('.phero .wrap');idx('.depth');
 document.querySelectorAll('.hero h1 .row').forEach((row,index)=>row.style.setProperty('--d',index));
 // tag scroll-reveal targets
-const T='.lead:not(.hero .lead):not(.phero .lead),.pillar,.svc,.eq,.gal>a,.masonry>a,.srow,.step,.counties li,.types span,.info-list>*,.f-grid>*,.facts>div,.checks li,.band .wrap>:last-child,.card,.about-img,.vid,.radar';
+const T='.lead:not(.hero .lead):not(.phero .lead),.svc,.eq,.gal>a,.masonry>a,.srow,.step,.counties li,.types span,.info-list>*,.f-grid>*,.facts>div,.checks li,.band .wrap>:last-child,.card,.about-img,.vid,.radar';
 if(anim){
   document.querySelectorAll(T).forEach(el=>{if(!el.closest('.hero,.phero'))el.classList.add('rv')});
-  idx('.pillars,.svc-grid,.equip,.gal,.masonry,.slist,.steps,.counties,.types,.info-list,.f-grid,.facts,.checks,.band .wrap');
+  idx('.svc-grid,.equip,.gal,.masonry,.slist,.steps,.counties,.types,.info-list,.f-grid,.facts,.checks,.band .wrap');
 }
 const count=el=>{const n=+el.dataset.count;if(!anim||!n){return}const t0=performance.now(),D=900;const step=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)};
 if(anim&&'IntersectionObserver' in window){

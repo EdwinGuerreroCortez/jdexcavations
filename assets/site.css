@@ -50,11 +50,6 @@ p{margin:0}.lead{font-size:clamp(17px,2vw,20px);color:#c9cbcf;max-width:56ch}
 section{padding:84px 0}.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:38px}.sec-head .mono{display:block;margin-bottom:14px}
 .light{background:var(--concrete);color:var(--ink)}.light .lead{color:#4b4d52}.light .kicker{color:#9a6c00}
 .strata{height:26px;background:repeating-linear-gradient(90deg,#0000 0 18px,#00000014 18px 19px),linear-gradient(180deg,#8a6a45 0 30%,#6d5236 30% 62%,#4a3826 62%);}
-/* pillars */
-.pillars{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.pillar{background:var(--graphite);padding:24px 20px}.pillar b{display:block;font-stretch:72%;font-weight:800;text-transform:uppercase;font-size:22px;margin:14px 0 6px}.pillar p{color:#a9acb2;font-size:15px}
-.pillar .n{font-family:var(--mono);color:var(--hv);font-size:12px}
-@media(min-width:900px){.pillars{grid-template-columns:repeat(4,1fr)}}
 /* about */
 .about{display:grid;gap:34px}.about-img{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}.about-img img{width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;left:14px;bottom:14px;background:#111;color:var(--hv);padding:8px 12px;border-radius:8px}
@@ -182,7 +177,6 @@ body:has(.lb.open) .fe-badge{display:none}
  .radar{max-width:min(100%,780px)}
  .pin,.radar .pin{font-size:12px}
  .area,.feature,.about,.contact{gap:clamp(60px,5vw,120px)}
- .pillar{padding:clamp(24px,2vw,40px)}
  .facts b{font-size:32px}
 }
 @media(min-width:2200px){.radar{max-width:min(100%,1000px)}.counties{grid-template-columns:repeat(4,1fr)}}
@@ -218,7 +212,7 @@ html.anim .strata.in{transform-origin:left;animation:strata-in 1200ms var(--ease
 html.anim .band.in:before{animation:band-stripe-in 1200ms var(--ease)}
 @keyframes band-stripe-in{from{translate:-100% 0}to{translate:0 0}}
 /* hover / focus */
-.svc,.eq,.srow,.gal a,.masonry a,.card,.pillar,.step{transition:transform 350ms var(--ease),box-shadow 350ms var(--ease)}
+.svc,.eq,.srow,.gal a,.masonry a,.card,.step{transition:transform 350ms var(--ease),box-shadow 350ms var(--ease)}
 .svc:hover,.eq:hover,.srow:hover,.gal a:hover,.masonry a:hover,.svc:focus-visible,.gal a:focus-visible,.masonry a:focus-visible{transform:translateY(-4px);box-shadow:0 16px 36px #0006}
 .svc img,.gal a img,.masonry a img,.eq img{transition:transform 600ms var(--ease)}
 .svc:hover img,.gal a:hover img,.masonry a:hover img,.eq:hover img{transform:scale(1.04)}

@@ -174,14 +174,6 @@ def home():
 </div></section>
 <div class="ticker" aria-hidden="true"><div>{''.join(f'<span>{s[0]}</span><i>●</i>' for s in SERVICES_ALL)*2}</div></div>
 
-<section><div class="wrap">
-<div class="pillars reveal" data-fill>
-<div class="pillar"><span class="n">01</span><b>Safety first</b><p>A safe work environment in every project.</p></div>
-<div class="pillar"><span class="n">02</span><b>Experienced crews</b><p>Skilled teams with proven expertise.</p></div>
-<div class="pillar"><span class="n">03</span><b>Reliable service</b><p>On-time delivery and quality results.</p></div>
-<div class="pillar"><span class="n">04</span><b>Complete solutions</b><p>From excavation to utility installation.</p></div>
-</div></div></section>
-
 <section class="light" id="about"><div class="wrap about">
 <div class="about-img reveal">{img('crew-trench', 'Two JD Excavation crew members working beside a residential trench')}<span class="tag mono">Field crew · Dallas, TX</span></div>
 <div><span class="mono kicker">01 / About us</span><h2 style="margin-top:14px">Who we are</h2>
