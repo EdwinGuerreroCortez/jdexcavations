@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Genera las 3 páginas estáticas en ../site-v3. Uso: python3 site-v3-src/build.py"""
+"""Genera las 3 páginas estáticas, robots.txt y sitemap.xml en la raíz del repo. Uso: python3 build-src/build.py"""
 import json, os, html, re, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'site-v3')
+OUT = ROOT
 # URL pública de la propuesta. Al lanzar en jdexcavations.com: cambiar SITE y poner INDEX = True
 SITE = 'https://jdexcavations.com'
 INDEX = True

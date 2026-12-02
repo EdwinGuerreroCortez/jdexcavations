@@ -1,18 +1,21 @@
-// Publica el sitio estático v3: copia site-v3/ a dist/ (la carpeta que sube el workflow a Hostinger).
-// Para compilar el sitio React/Vite anterior usa: npm run build:react
-import { cpSync, existsSync, rmSync } from 'node:fs'
+// Publica el sitio estático (v3): copia los archivos de la raíz del repo a dist/,
+// que es la carpeta que el workflow sube a Hostinger. Sin dependencias.
+// El React/Vite anterior vive en legacy-react/ (ver legacy-react/README.md).
+import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const src = `${root}site-v3`
 const dist = `${root}dist`
+const entries = ['index.html', 'services', 'projects', 'assets', 'robots.txt', 'sitemap.xml']
+const required = ['index.html', 'services/index.html', 'projects/index.html', 'assets/site.css', 'assets/site.js', 'robots.txt', 'sitemap.xml']
 
-for (const f of ['index.html', 'services/index.html', 'projects/index.html', 'assets/site.css', 'assets/site.js']) {
-  if (!existsSync(`${src}/${f}`)) {
-    console.error(`Falta site-v3/${f}`)
+for (const f of required) {
+  if (!existsSync(`${root}${f}`)) {
+    console.error(`Falta ${f} en la raíz del repositorio`)
     process.exit(1)
   }
 }
 rmSync(dist, { recursive: true, force: true })
-cpSync(src, dist, { recursive: true })
-console.log('site-v3 copiado a dist/')
+mkdirSync(dist, { recursive: true })
+for (const e of entries) cpSync(`${root}${e}`, `${dist}/${e}`, { recursive: true })
+console.log(`Sitio estático copiado a dist/: ${entries.join(', ')}`)
