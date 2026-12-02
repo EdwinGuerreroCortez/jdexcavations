@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/publish-static.mjs",
-    "generate": "python3 build-src/build.py",
-    "dev": "python3 -m http.server 4322"
+    "generate": "node scripts/generate.mjs",
+    "dev": "node scripts/dev-server.mjs"
   }
 }

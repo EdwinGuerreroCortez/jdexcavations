@@ -272,7 +272,7 @@ def fix_sizes(s):
 pages = {'index.html': home(), 'services/index.html': services(), 'projects/index.html': projects()}
 for p, h in pages.items():
     path = os.path.join(OUT, p); os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, 'w').write(h)
-open(os.path.join(OUT, 'robots.txt'), 'w').write(('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n') if INDEX else 'User-agent: *\nDisallow: /\n')
-open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in ['/', '/services/', '/projects/']) + '</urlset>\n')
+    open(path, 'w', encoding='utf-8', newline='\n').write(h)
+open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n') if INDEX else 'User-agent: *\nDisallow: /\n')
+open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in ['/', '/services/', '/projects/']) + '</urlset>\n')
 print('built', list(pages))
