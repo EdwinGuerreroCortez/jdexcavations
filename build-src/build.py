@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Genera las 3 páginas estáticas, robots.txt y sitemap.xml en la raíz del repo. Uso: python3 build-src/build.py"""
+import json, os, html, re, hashlib
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = ROOT
+# URL pública de la propuesta. Al lanzar en jdexcavations.com: cambiar SITE y poner INDEX = True
+SITE = 'https://jdexcavations.com'
+INDEX = True
+PHONE_D, PHONE_T, WA = '469 251 6415', '+14692516415', '14692516415'
+EMAIL = 'info@jdexcavations.com'
+def ver(f): return hashlib.sha1(open(os.path.join(OUT,'assets',f),'rb').read()).hexdigest()[:10]
+V_CSS, V_JS = ver('site.css'), ver('site.js')
+COUNTIES = ['Dallas','Rockwall','Tarrant','Kaufman','Collin','Ellis','Denton','Johnson']
+TYPES = ['Commercial','Municipal','Infrastructure','Underground Services','Site Preparation','Civil Construction']
+
+def img(name, alt, cls='', sizes='(min-width: 900px) 50vw, 100vw', eager=False, w=1600, h=1000):
+    return (f'<img src="/assets/img/{name}-800.webp" srcset="/assets/img/{name}-800.webp 800w, /assets/img/{name}-1600.webp 1600w" '
+            f'sizes="{sizes}" alt="{html.escape(alt)}" width="{w}" height="{h}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async"{f" class={cls}" if cls else ""}>')
+
+I = {k: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{v}</svg>' for k, v in {
+ 'phone': '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+ 'wa': '<path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 2 1-.4 1.4c-3 .6-8-4.4-7.4-7.4l1.4-.4 1 2z"/>',
+ 'arrow': '<path d="M7 17L17 7M8 7h9v9"/>',
+ 'pin': '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+ 'globe': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ 'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ 'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+ 'quote': '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+}.items()}
+
+def head(title, desc, path, og='og.jpg'):
+    url = SITE + path
+    ld = {"@context":"https://schema.org","@type":"GeneralContractor","name":"JD Excavation","description":"Excavation, tunneling and underground utility services in Dallas, Texas.",
+          "url": SITE + '/', "telephone": PHONE_T, "image": SITE + '/assets/img/og.jpg', "logo": SITE + '/assets/img/logo.png',
+          "address":{"@type":"PostalAddress","addressLocality":"Dallas","addressRegion":"TX","addressCountry":"US"},
+          "geo":{"@type":"GeoCoordinates","latitude":32.7767,"longitude":-96.797},
+          "areaServed":[{"@type":"AdministrativeArea","name":f"{c} County, TX"} for c in COUNTIES],
+          "sameAs":["https://www.jdtunneling.com"],
+          "hasOfferCatalog":{"@type":"OfferCatalog","name":"Excavation services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":s[0]}} for s in SERVICES_ALL]}}
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.documentElement.classList.add('anim');setTimeout(function(){{if(!window.__mo)document.documentElement.classList.remove('anim')}},2500)}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta name="robots" content="{'index,follow' if INDEX else 'noindex,nofollow'}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="website"><meta property="og:site_name" content="JD Excavation">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/img/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png"><link rel="apple-touch-icon" href="/assets/img/favicon.png">
+<link rel="preload" href="/assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v={V_CSS}">
+<script type="application/ld+json">{json.dumps(ld)}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>'''
+
+def header(active):
+    links = [('/', 'Home'), ('/services/', 'Services'), ('/projects/', 'Projects'), ('/#area', 'Service Area'), ('/#contact', 'Contact')]
+    nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in links)
+    dl = ''.join(f'<a href="{h}">{t}</a>' for h, t in links)
+    return f'''<header class="hdr"><div class="wrap">
+<a class="brand" href="/" aria-label="JD Excavation home"><img src="/assets/img/logo.webp" alt="JD Excavations logo" width="640" height="427"><span>JD Excavation<small>DALLAS · TEXAS</small></span></a>
+<nav class="nav" aria-label="Main">{nav}</nav>
+<a class="btn btn-hv hdr-cta" href="tel:{PHONE_T}">{I['phone']} {PHONE_D}</a>
+<button class="menu-btn" aria-label="Open menu" aria-expanded="false">{I['menu']}</button>
+</div><nav class="drawer" aria-label="Mobile">{dl}<a href="tel:{PHONE_T}" class="hl">Call {PHONE_D}</a></nav></header>
+<main id="main">'''
+
+def footer():
+    return f'''</main>
+<footer><div class="wrap">
+<div class="f-grid">
+<div class="f-logo"><img src="/assets/img/logo.webp" alt="JD Excavations logo" width="640" height="427" loading="lazy"><p>Excavation, tunneling and underground utility services for commercial and infrastructure projects in Dallas and surrounding counties.</p></div>
+<div><h4>NAVIGATE</h4><ul><li><a href="/">Home</a></li><li><a href="/#about">About Us</a></li><li><a href="/services/">Services</a></li><li><a href="/#equipment">Equipment</a></li><li><a href="/projects/">Projects</a></li><li><a href="/#contact">Contact</a></li></ul></div>
+<div><h4>SERVICES</h4><ul><li><a href="/services/#directional-boring">Directional Boring</a></li><li><a href="/services/#utility-trenching">Trenching</a></li><li><a href="/services/#excavation">Excavation</a></li><li><a href="/services/#pipe-rehabilitation-repairs">Pipe Rehabilitation</a></li><li><a href="/services/#tunneling">Tunneling</a></li></ul></div>
+<div><h4>CONTACT</h4><ul><li><a href="tel:{PHONE_T}">{PHONE_D}</a></li><li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.jdtunneling.com" target="_blank" rel="noopener">www.jdtunneling.com</a></li><li>Dallas, Texas</li></ul></div>
+</div>
+<div class="f-bottom"><span>© <span data-year>2026</span> JD Excavation · Dallas, Texas</span><span class="mono">Safety · Efficiency · Commitment</span></div>
+</div></footer>
+<a class="fe-badge" href="https://wa.me/{WA}?text=Hi%20JD%20Excavation%2C%20I%27d%20like%20a%20free%20estimate." target="_blank" rel="noopener" aria-label="Free estimates — request on WhatsApp"><img src="/assets/img/fe-badge.webp" alt="JD Excavations Free Estimates" width="240" height="240"></a>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button aria-label="Close">×</button><img alt=""><p></p></div>
+<script src="/assets/site.js?v={V_JS}" defer></script>
+</body></html>'''
+
+def slug(s): return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+CORE = [('Directional Boring', 'Create underground utility paths with minimal surface disruption.', 'vermeer', 'Vermeer D20x22 directional boring machine at a job site'),
+        ('Trenching', 'Cut trenches for utility lines, drainage and underground installations.', 'trench-front-yard', 'Open utility trench marked with yellow caution tape in a front yard'),
+        ('Excavation', 'Move earth and prepare sites for commercial and infrastructure work.', 'rock-excavation', 'Rocky excavation beside a residential walkway'),
+        ('Pipe Rehabilitation', 'Repair or upgrade underground pipes to restore reliable flow.', 'pipes-under-slab', 'White utility pipes secured with metal hangers beneath a slab')]
+UTIL = [('Directional Boring','Create underground paths for utilities with limited surface disruption.','vermeer'),
+ ('Utility Trenching','Cut trenches for utility lines, drainage and other underground installations.','trench-front-yard'),
+ ('Excavation','Remove earth and prepare work areas for commercial and infrastructure construction.','jcb-trench'),
+ ('Pipe Rehabilitation & Repairs','Repair and rehabilitate existing underground piping.','pipes-under-slab'),
+ ('Water Line Exposure','Excavate around existing water lines to provide access for inspection, repairs, or connections.','waterline'),
+ ('Sewer Line Excavation','Expose buried sewer piping so damaged sections and connections can be reached for repair or replacement.','sewer-fitting'),
+ ('Gas Line Exposure','Provide excavation access to existing gas lines for work by the utility provider or a qualified gas contractor.','tunnel-utilities'),
+ ('Tunneling','Excavate tunnels beneath existing structures to reach buried plumbing and other utilities.','tunnel-pipe'),
+ ('Slab Access','Create an access point to reach pipes beneath a concrete slab for inspection or repair.','slab-opening'),
+ ('Access Holes','Excavate targeted openings to reach specific utility connections or sections of buried pipe.','access-brick'),
+ ('Pit Excavation','Excavate pits to provide working space at tunnel entry points and underground utility connections.','pit-driveway')]
+SITE_SVC = [('Site Preparation','Prepare and shape the site for the next phase of construction.','jcb-sunset'),
+ ('Foundation Work','Prepare foundation excavations and subgrades for construction.','access-house-wall'),
+ ('Grading','Shape and level ground to meet grade and drainage requirements.','trench-pool'),
+ ('Water Infrastructure','Support underground construction for water lines and related infrastructure.','plumbing-excavated')]
+SERVICES_ALL = UTIL + SITE_SVC
+GALLERY = [('Residential Trenching','trench-front-yard','Utility trench and yellow caution tape in front of a house','trenching'),
+ ('Underground Utilities','pipes-under-slab','White utility pipes secured with metal hangers beneath a slab','utilities'),
+ ('Directional Boring','vermeer','Vermeer D20x22 directional boring machine at a job site','equipment'),
+ ('Water Line Exposure','waterline','Exposed water pipe and fittings in an earthen trench','utilities'),
+ ('Sewer Line Excavation','trench-pool','Open trench alongside a backyard pool and concrete deck','trenching'),
+ ('Gas Line Exposure','tunnel-utilities','Several exposed utility lines crossing an underground excavation','utilities'),
+ ('Tunneling','tunnel-pipe','White pipe suspended from a metal hanger inside an excavated tunnel','tunneling'),
+ ('Access Holes','access-brick','Excavated access hole beside a brick wall, marked with yellow caution tape','tunneling'),
+ ('Pit Excavation','pit-driveway','Excavation pit opening beneath a residential driveway','tunneling'),
+ ('Hand Trenching','crew-trench','Two crew members working beside a residential trench','trenching'),
+ ('Earthmoving','jcb-trench','JCB excavator and worker beside a stone retaining wall','equipment'),
+ ('Rock Excavation','rock-excavation','Rocky excavation beside a residential walkway','trenching'),
+ ('Pipe Access at a Foundation','access-house-wall','Excavated access opening below the wall of a house','tunneling'),
+ ('Exposed Sewer Fitting','sewer-fitting','White pipe fittings and metal hangers in an earthen excavation','utilities'),
+ ('Under-Slab Access Opening','slab-opening','Square access opening excavated beside a concrete slab','tunneling'),
+ ('Plumbing Beneath a Slab','plumbing-excavated','Exposed white plumbing running through an excavated space','utilities')]
+
+def band():
+    return f'''<section class="band"><div class="wrap">
+<div><span class="mono">Free estimates</span><h2>Ready to start<br>your project?</h2></div>
+<div><p>Tell us what you need and get a free quote. One call puts a JD crew on your site.</p><div class="btns" style="margin-top:18px"><a class="btn btn-dark" href="tel:{PHONE_T}">{I['phone']} Call {PHONE_D}</a><a class="btn btn-dark" href="https://wa.me/{WA}" target="_blank" rel="noopener">{I['wa']} WhatsApp</a></div></div>
+</div></section>'''
+
+def contact():
+    opts = ''.join(f'<option>{s[0]}</option>' for s in SERVICES_ALL)
+    copts = ''.join(f'<option>{c} County</option>' for c in COUNTIES)
+    return f'''<section id="contact"><div class="wrap contact">
+<div class="reveal"><span class="mono kicker">06 / Contact</span><h2 style="margin-top:14px">Let’s build<br><span class="hl">something solid.</span></h2>
+<p class="lead" style="margin-top:18px">Send the details of your job and we’ll get back to you with a free quote.</p>
+<div class="info-list">
+<a href="tel:{PHONE_T}"><span class="ico">{I['phone']}</span><span><small>Call us</small><b>{PHONE_D}</b></span></a>
+<a href="https://wa.me/{WA}" target="_blank" rel="noopener"><span class="ico">{I['wa']}</span><span><small>WhatsApp</small><b>Message the crew</b></span></a>
+<a href="https://www.jdtunneling.com" target="_blank" rel="noopener"><span class="ico">{I['globe']}</span><span><small>Website</small><b>www.jdtunneling.com</b></span></a>
+<div><span class="ico">{I['pin']}</span><span><small>Based in</small><b>Dallas, Texas</b></span></div>
+</div></div>
+<div class="card reveal"><form id="quote" novalidate>
+<h3>Request a free quote</h3>
+<div class="two"><label>Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label></div>
+<div class="two"><label>Service<select name="service"><option value="">Select a service</option>{opts}</select></label><label>County<select name="county"><option value="">Select a county</option>{copts}<option>Other</option></select></label></div>
+<label>Project details<textarea name="message" rows="4" placeholder="Address, type of work, timeline…"></textarea></label>
+<div class="form-actions"><button class="btn btn-hv" type="submit">{I['wa']} Send via WhatsApp</button><button class="btn btn-ghost" type="button" id="send-email">{I['mail']} Send by email</button></div>
+<p class="note">Your message opens in WhatsApp or your email app — nothing is stored on this site.</p>
+</form></div>
+</div></section>'''
+
+def home():
+    pins = [('Dallas', 50, 50, 'hq'), ('Collin', 52, 18, ''), ('Denton', 24, 20, ''), ('Tarrant', 18, 50, ''), ('Rockwall', 80, 40, ''), ('Kaufman', 80, 66, ''), ('Ellis', 50, 84, ''), ('Johnson', 22, 80, '')]
+    pinh = ''.join(f'<span class="pin {c}" style="left:{x}%;top:{y}%">{n.upper()}</span>' for n, x, y, c in pins)
+    svc = ''.join(f'''<a class="svc reveal" href="/services/#{ {'Trenching':'utility-trenching','Pipe Rehabilitation':'pipe-rehabilitation-repairs'}.get(t, slug(t)) }">{img(i, a, sizes='(min-width:1100px) 25vw, (min-width:700px) 50vw, 100vw')}<span class="arrow">↗</span><div class="in"><span class="no">0{n+1}</span><h3>{t}</h3><p>{d}</p></div></a>''' for n, (t, d, i, a) in enumerate(CORE))
+    gal_pick = [GALLERY[0], GALLERY[1], GALLERY[2], GALLERY[9], GALLERY[6]]
+    gal = ''.join(f'<a href="/assets/img/{g[1]}-1600.webp" data-lb data-t="{g[0]}" class="{"wide" if k in (0,) else ""}">{img(g[1], g[2], sizes="(min-width:900px) 25vw, 50vw")}<span>{g[0]}</span></a>' for k, g in enumerate(gal_pick))
+    return head('JD Excavation | Excavation & Tunneling in Dallas, TX', 'JD Excavation provides construction, excavation, tunneling and underground utility services in Dallas, Texas and surrounding counties. Free quotes: 469 251 6415.', '/') + header('/') + f'''
+<section class="hero" style="padding:0">
+<picture>{img('hero-crew', 'JD Excavation supervisor reviewing a trench while crew members dig by hand', sizes='100vw', eager=True)}</picture>
+<div class="depth" aria-hidden="true"><span>0 FT</span><span>2 FT</span><span>4 FT</span><span>6 FT</span><span>8 FT</span></div>
+<div class="wrap">
+<span class="mono kicker">Dallas, Texas · Underground utilities</span>
+<h1 style="margin-top:18px"><span class="row">Professional</span><span class="row">Excavation &amp;</span><span class="row hl">Tunneling.</span></h1>
+<p class="lead">Safety, Efficiency, Commitment. Reliable excavation, tunneling and underground utility services for commercial and infrastructure projects in Dallas and surrounding areas.</p>
+<div class="hero-actions"><a class="btn btn-hv" href="#contact">Request a free quote {I['arrow']}</a><a class="btn btn-ghost" href="tel:{PHONE_T}">{I['phone']} Call {PHONE_D}</a></div>
+<div class="coords mono"><span>32.7767° N · 96.7970° W</span><span><b data-count="8" style="font-weight:inherit">8</b> counties served</span><span>Free estimates</span></div>
+</div></section>
+<div class="ticker" aria-hidden="true"><div>{''.join(f'<span>{s[0]}</span><i>●</i>' for s in SERVICES_ALL)*2}</div></div>
+
+<section><div class="wrap">
+<div class="pillars reveal" data-fill>
+<div class="pillar"><span class="n">01</span><b>Safety first</b><p>A safe work environment in every project.</p></div>
+<div class="pillar"><span class="n">02</span><b>Experienced crews</b><p>Skilled teams with proven expertise.</p></div>
+<div class="pillar"><span class="n">03</span><b>Reliable service</b><p>On-time delivery and quality results.</p></div>
+<div class="pillar"><span class="n">04</span><b>Complete solutions</b><p>From excavation to utility installation.</p></div>
+</div></div></section>
+
+<section class="light" id="about"><div class="wrap about">
+<div class="about-img reveal">{img('crew-trench', 'Two JD Excavation crew members working beside a residential trench')}<span class="tag mono">Field crew · Dallas, TX</span></div>
+<div class="reveal"><span class="mono kicker">01 / About us</span><h2 style="margin-top:14px">Who we are</h2>
+<p class="lead" style="margin-top:18px">JD Excavation provides construction and underground infrastructure services, focusing on safety, efficiency and customer commitment.</p>
+<p style="margin-top:14px;color:#4b4d52">From a single access hole under a slab to directional boring across a commercial site, our crews show up equipped, plan the dig, and leave the job clean.</p>
+<div class="facts"><div><b>Safety</b><span>focused</span></div><div><b>Project</b><span>commitment</span></div><div><b>Dallas, TX</b><span>service area</span></div></div>
+</div></div></section>
+<div class="strata" aria-hidden="true"></div>
+
+<section id="services"><div class="wrap">
+<div class="sec-head"><div><span class="mono kicker">02 / Sitework &amp; underground utilities</span><h2 style="margin-top:14px">Our services</h2></div><a class="btn btn-ghost" href="/services/">View all <b data-count="15" style="font-weight:inherit">15</b> services {I['arrow']}</a></div>
+<div class="svc-grid" data-fill>{svc}</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap feature">
+<div class="vid reveal"><video autoplay muted loop playsinline preload="metadata" poster="/assets/img/slab-video-poster.webp" aria-label="Video of a slab access excavation exposing a buried pipe"><source src="/assets/video/slab-access.mp4" type="video/mp4"></video><span class="rec mono">On site</span></div>
+<div class="reveal"><span class="mono kicker">Specialty</span><h2 style="margin-top:14px">Under-slab<br>access &amp; tunneling</h2>
+<p class="lead" style="margin-top:18px">Excavate tunnels beneath existing structures to reach buried plumbing and other utilities — without tearing up the floor above.</p>
+<ul class="checks"><li>Slab access points for inspection or repair</li><li>Targeted access holes to specific connections</li><li>Pit excavation at tunnel entry points</li><li>Water, sewer and gas line exposure</li></ul>
+</div></div></section>
+
+<section class="light" id="equipment"><div class="wrap">
+<div class="sec-head"><div><span class="mono kicker">03 / Excavation &amp; drilling</span><h2 style="margin-top:14px">Equipment</h2></div></div>
+<div class="equip">
+<article class="eq reveal">{img('jcb-trench', 'JCB excavator and worker beside a stone retaining wall')}<div class="in"><h3>JCB Excavators</h3><p>Powerful and versatile excavators for digging, trenching and site work.</p><div class="spec"><span>DIGGING</span><span>TRENCHING</span><span>SITE WORK</span></div></div></article>
+<article class="eq reveal">{img('vermeer', 'Side view of the Vermeer D20x22 directional boring machine')}<div class="in"><h3>Vermeer D20X22</h3><p>Directional drilling equipment for efficient, low-impact utility installation.</p><div class="spec"><span>HDD</span><span>LOW IMPACT</span><span>UTILITY INSTALL</span></div></div></article>
+</div></div></section>
+
+<section id="projects"><div class="wrap">
+<div class="sec-head"><div><span class="mono kicker">04 / In the field</span><h2 style="margin-top:14px">Projects</h2></div><a class="btn btn-ghost" href="/projects/">View all projects {I['arrow']}</a></div>
+<div class="gal">{gal}</div>
+</div></section>
+
+<section id="area" style="background:var(--graphite)"><div class="wrap area">
+<div class="radar reveal" role="img" aria-label="Service area map centered on Dallas with surrounding counties"><span class="sweep"></span>{pinh}</div>
+<div class="reveal"><span class="mono kicker">05 / Service area</span><h2 style="margin-top:14px">Serving Dallas<br>&amp; surrounding counties</h2>
+<ul class="counties" data-fill>{''.join(f'<li>{c} County</li>' for c in COUNTIES)}</ul>
+<p class="mono" style="margin-top:26px;color:var(--mute)">Your project type</p>
+<div class="types">{''.join(f'<span>{t}</span>' for t in TYPES)}</div>
+</div></div></section>
+''' + band() + contact() + footer()
+
+def services():
+    def rows(lst, start):
+        return ''.join(f'''<article class="srow reveal" id="{slug(t)}">{img(i, t + ' — JD Excavation', sizes='140px', w=800, h=600)}<div><span class="no">{start+n:02d}</span><h3>{t}</h3><p>{d}</p></div></article>''' for n, (t, d, i) in enumerate(lst))
+    return head('Our Services | JD Excavation', "Explore JD Excavation's directional boring, trenching, excavation, tunneling and underground utility services in Dallas, Texas.", '/services/') + header('/services/') + f'''
+<section class="phero"><img src="/assets/img/jcb-sunset-1600.webp" alt="" aria-hidden="true"><div class="wrap">
+<p class="crumbs mono"><a href="/">Home</a> / Services</p>
+<span class="mono kicker">Dallas, Texas</span><h1 style="margin-top:16px">Excavation &amp;<br><span class="hl">underground</span> services</h1>
+<p class="lead">Construction and underground utility work for commercial, municipal, and infrastructure projects in the Dallas area.</p>
+<div class="hero-actions" style="margin-top:26px"><a class="btn btn-hv" href="/#contact">Request a free quote {I['arrow']}</a><a class="btn btn-ghost" href="tel:{PHONE_T}">{I['phone']} {PHONE_D}</a></div>
+</div></section>
+<section class="light"><div class="wrap">
+<div class="sec-head"><div><span class="mono kicker">A / Excavation and utility work</span><h2 style="margin-top:14px">Utility work</h2></div><span class="mono" style="color:#55575c">11 services</span></div>
+<div class="slist" data-fill>{rows(UTIL, 1)}</div>
+</div></section>
+<div class="strata" aria-hidden="true"></div>
+<section><div class="wrap">
+<div class="sec-head"><div><span class="mono kicker">B / Site and infrastructure services</span><h2 style="margin-top:14px">Site &amp; infrastructure</h2></div><span class="mono" style="color:var(--mute)">4 services</span></div>
+<div class="slist" data-fill>{rows(SITE_SVC, 12).replace('srow reveal','srow reveal dark')}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<div class="sec-head"><div><span class="mono kicker">How it works</span><h2 style="margin-top:14px">From call to dig</h2></div></div>
+<div class="steps" data-fill><div class="step reveal"><b>Tell us the job</b><p>Call, WhatsApp or send the quote form with the address and type of work.</p></div><div class="step reveal"><b>Free quote</b><p>We review the scope and give you a clear, no-cost estimate.</p></div><div class="step reveal"><b>Safe, on-time work</b><p>Our crew arrives equipped and completes the work safely and on schedule.</p></div></div>
+</div></section>
+''' + band() + contact() + footer()
+
+def projects():
+    cats = [('all','All'),('trenching','Trenching'),('utilities','Utilities'),('tunneling','Tunneling & access'),('equipment','Equipment')]
+    fb = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k, v in cats)
+    items = ''.join(f'<a href="/assets/img/{i}-1600.webp" data-lb data-t="{t}" data-c="{c}"><img src="/assets/img/{i}-800.webp" alt="{html.escape(a)}" loading="lazy" decoding="async" width="800" height="1000"><span>{t}</span></a>' for t, i, a, c in GALLERY)
+    return head('Projects | JD Excavation', 'Explore photos of residential trenching, underground utilities, tunneling and directional boring projects by JD Excavation in Dallas, Texas.', '/projects/') + header('/projects/') + f'''
+<section class="phero"><img src="/assets/img/vermeer-1600.webp" alt="" aria-hidden="true"><div class="wrap">
+<p class="crumbs mono"><a href="/">Home</a> / Projects</p>
+<span class="mono kicker">Dallas, Texas</span><h1 style="margin-top:16px">Our <span class="hl">projects</span></h1>
+<p class="lead">Explore photos of residential trenching, underground utilities, and directional boring.</p>
+</div></section>
+<section><div class="wrap">
+<div class="sec-head"><div><span class="mono kicker">Project gallery</span><h2 style="margin-top:14px">In the field</h2></div><span class="mono" style="color:var(--mute)"><b data-count="{len(GALLERY)}" style="font-weight:inherit">{len(GALLERY)}</b> photos · tap to enlarge</span></div>
+<div class="filters" role="toolbar" aria-label="Filter projects">{fb}</div>
+<div class="masonry" data-fill>{items}</div>
+</div></section>
+''' + band() + contact() + footer()
+
+def fix_sizes(s):
+    return s
+
+pages = {'index.html': home(), 'services/index.html': services(), 'projects/index.html': projects()}
+for p, h in pages.items():
+    path = os.path.join(OUT, p); os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, 'w', encoding='utf-8', newline='\n').write(h)
+open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n') if INDEX else 'User-agent: *\nDisallow: /\n')
+open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in ['/', '/services/', '/projects/']) + '</urlset>\n')
+print('built', list(pages))
