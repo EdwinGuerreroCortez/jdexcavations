@@ -46,6 +46,7 @@ def head(title, desc, path, og='og.jpg'):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="robots" content="{'index,follow' if INDEX else 'noindex,nofollow'}">
+<meta name="google-site-verification" content="BkmHkG7fAfWDZcsc489bnefEAjJFgkm8YVbJFnldvhI" />
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#0f1012">
 <meta property="og:type" content="website"><meta property="og:site_name" content="JD Excavation">
