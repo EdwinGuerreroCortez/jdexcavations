@@ -17,6 +17,10 @@ def img(name, alt, cls='', sizes='(min-width: 900px) 50vw, 100vw', eager=False, 
     return (f'<img src="/assets/img/{name}-800.webp" srcset="/assets/img/{name}-800.webp 800w, /assets/img/{name}-1600.webp 1600w" '
             f'sizes="{sizes}" alt="{html.escape(alt)}" width="{w}" height="{h}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async"{f" class={cls}" if cls else ""}>')
 
+def phero_img(name):
+    return (f'<img src="/assets/img/{name}-800.webp" srcset="/assets/img/{name}-800.webp 800w, /assets/img/{name}-1600.webp 1600w" '
+            f'sizes="100vw" alt="" aria-hidden="true" width="1600" height="1000" fetchpriority="high" decoding="async">')
+
 I = {k: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{v}</svg>' for k, v in {
  'phone': '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
  'wa': '<path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 2 1-.4 1.4c-3 .6-8-4.4-7.4-7.4l1.4-.4 1 2z"/>',
@@ -29,9 +33,10 @@ I = {k: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
  'quote': '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
 }.items()}
 
-def head(title, desc, path, og='og.jpg', robots=None):
+def head(title, desc, path, og='og.jpg', robots=None, lcp=None):
     url = SITE + path
     robots_c = robots if robots is not None else ('index,follow' if INDEX else 'noindex,nofollow')
+    lcp_link = (f'<link rel="preload" as="image" href="/assets/img/{lcp}-800.webp" imagesrcset="/assets/img/{lcp}-800.webp 800w, /assets/img/{lcp}-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">\n') if lcp else ''
     ld = {"@context":"https://schema.org","@type":"GeneralContractor","name":"JD Excavation","description":"Excavation, tunneling and underground utility services in Dallas, Texas.",
           "url": SITE + '/', "telephone": PHONE_T, "image": SITE + '/assets/img/og.jpg', "logo": SITE + '/assets/img/logo.png',
           "address":{"@type":"PostalAddress","addressLocality":"Dallas","addressRegion":"TX","addressCountry":"US"},
@@ -58,7 +63,7 @@ def head(title, desc, path, og='og.jpg', robots=None):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/img/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48"><link rel="icon" type="image/png" href="/assets/img/favicon.png"><link rel="apple-touch-icon" href="/assets/img/favicon.png">
-<link rel="preload" href="/assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+{lcp_link}<link rel="preload" href="/assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={V_CSS}">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
@@ -171,7 +176,7 @@ def home():
     svc = ''.join(f'''<a class="svc reveal" href="/services/#{ {'Trenching':'utility-trenching','Pipe Rehabilitation':'pipe-rehabilitation-repairs'}.get(t, slug(t)) }">{img(i, a, sizes='(min-width:1100px) 25vw, (min-width:700px) 50vw, 100vw')}<span class="arrow">↗</span><div class="in"><span class="no">0{n+1}</span><h3>{t}</h3><p>{d}</p></div></a>''' for n, (t, d, i, a) in enumerate(CORE))
     gal_pick = [GALLERY[0], GALLERY[1], GALLERY[2], GALLERY[9], GALLERY[6]]
     gal = ''.join(f'<a href="/assets/img/{g[1]}-1600.webp" data-lb data-t="{g[0]}" class="{"wide" if k in (0,) else ""}">{img(g[1], g[2], sizes="(min-width:900px) 25vw, 50vw")}<span>{g[0]}</span></a>' for k, g in enumerate(gal_pick))
-    return head('JD Excavation | Excavation & Tunneling in Dallas, TX', 'JD Excavation provides construction, excavation, tunneling and underground utility services in Dallas, Texas and surrounding counties. Free quotes: 469 251 6415.', '/') + header('/') + f'''
+    return head('JD Excavation | Excavation & Tunneling in Dallas, TX', 'JD Excavation provides excavation, tunneling and underground utility services in Dallas, Texas and surrounding counties. Free quotes: 469 251 6415.', '/', lcp='hero-crew') + header('/') + f'''
 <section class="hero" style="padding:0">
 <picture>{img('hero-crew', 'JD Excavation supervisor reviewing a trench while crew members dig by hand', sizes='100vw', eager=True)}</picture>
 <div class="depth" aria-hidden="true"><span>0 FT</span><span>2 FT</span><span>4 FT</span><span>6 FT</span><span>8 FT</span></div>
@@ -229,8 +234,8 @@ def home():
 def services():
     def rows(lst, start):
         return ''.join(f'''<article class="srow reveal" id="{slug(t)}">{img(i, t + ' — JD Excavation', sizes='140px', w=800, h=600)}<div><span class="no">{start+n:02d}</span><h3>{t}</h3><p>{d}</p></div></article>''' for n, (t, d, i) in enumerate(lst))
-    return head('Our Services | JD Excavation', "Explore JD Excavation's directional boring, trenching, excavation, tunneling and underground utility services in Dallas, Texas.", '/services/') + header('/services/') + f'''
-<section class="phero"><img src="/assets/img/jcb-sunset-1600.webp" alt="" aria-hidden="true"><div class="wrap">
+    return head('Our Services | JD Excavation', "Explore JD Excavation's directional boring, trenching, excavation, tunneling and underground utility services in Dallas, Texas.", '/services/', lcp='jcb-sunset') + header('/services/') + f'''
+<section class="phero">{phero_img('jcb-sunset')}<div class="wrap">
 <p class="crumbs mono"><a href="/">Home</a> / Services</p>
 <span class="mono kicker">Dallas, Texas</span><h1 style="margin-top:16px">Excavation &amp;<br><span class="hl">underground</span> services</h1>
 <p class="lead">Construction and underground utility work for commercial, municipal, and infrastructure projects in the Dallas area.</p>
@@ -255,8 +260,8 @@ def projects():
     cats = [('all','All'),('trenching','Trenching'),('utilities','Utilities'),('tunneling','Tunneling & access'),('equipment','Equipment')]
     fb = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k, v in cats)
     items = ''.join(f'<a href="/assets/img/{i}-1600.webp" data-lb data-t="{t}" data-c="{c}"><img src="/assets/img/{i}-800.webp" alt="{html.escape(a)}" loading="lazy" decoding="async" width="800" height="1000"><span>{t}</span></a>' for t, i, a, c in GALLERY)
-    return head('Projects | JD Excavation', 'Explore photos of residential trenching, underground utilities, tunneling and directional boring projects by JD Excavation in Dallas, Texas.', '/projects/') + header('/projects/') + f'''
-<section class="phero"><img src="/assets/img/vermeer-1600.webp" alt="" aria-hidden="true"><div class="wrap">
+    return head('Projects | JD Excavation', 'Explore photos of residential trenching, underground utilities, tunneling and directional boring projects by JD Excavation in Dallas, Texas.', '/projects/', lcp='vermeer') + header('/projects/') + f'''
+<section class="phero">{phero_img('vermeer')}<div class="wrap">
 <p class="crumbs mono"><a href="/">Home</a> / Projects</p>
 <span class="mono kicker">Dallas, Texas</span><h1 style="margin-top:16px">Our <span class="hl">projects</span></h1>
 <p class="lead">Explore photos of residential trenching, underground utilities, and directional boring.</p>
@@ -274,9 +279,9 @@ def not_found():
         'Page not found | JD Excavation',
         'The page you are looking for could not be found. Return to JD Excavation for excavation and underground utility services in Dallas, Texas.',
         '/404.html',
-        robots='noindex,nofollow',
+        robots='noindex,nofollow', lcp='jcb-sunset',
     ) + header('') + f"""
-<section class="phero"><img src="/assets/img/jcb-sunset-1600.webp" alt="" aria-hidden="true"><div class="wrap">
+<section class="phero">{phero_img('jcb-sunset')}<div class="wrap">
 <p class="crumbs mono"><a href="/">Home</a> / Page not found</p>
 <span class="mono kicker">404</span>
 <h1 style="margin-top:16px">Page <span class="hl">not found</span></h1>
