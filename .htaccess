@@ -2,3 +2,15 @@
 # This file is new in the repo; if the server already had a custom .htaccess,
 # review before merging so existing rules are not overwritten.
 ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# www → apex, always on HTTPS (one hop even if the request was http://www).
+RewriteCond %{HTTP_HOST} ^www\.jdexcavations\.com$ [NC]
+RewriteRule ^(.*)$ https://jdexcavations.com/$1 [R=301,L]
+
+# Force HTTPS. Loop risk: if SSL is terminated in front of Apache and %{HTTPS}
+# stays "off", this can redirect in a loop. In that case, disable this block
+# or use RewriteCond %{HTTP:X-Forwarded-Proto} !=https, and revert this PR.
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
