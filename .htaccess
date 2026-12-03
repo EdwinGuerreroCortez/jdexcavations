@@ -1,0 +1,4 @@
+# JD Excavation (v3). Apache on Hostinger.
+# This file is new in the repo; if the server already had a custom .htaccess,
+# review before merging so existing rules are not overwritten.
+ErrorDocument 404 /404.html
