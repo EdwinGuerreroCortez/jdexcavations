@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera las 3 páginas estáticas, robots.txt y sitemap.xml en la raíz del repo. Uso: python3 build-src/build.py"""
+"""Genera las páginas estáticas (incl. 404.html), robots.txt, sitemap.xml y favicon.ico en la raíz del repo. Uso: python3 build-src/build.py"""
 import json, os, html, re, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = ROOT
@@ -28,8 +28,9 @@ I = {k: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
  'quote': '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
 }.items()}
 
-def head(title, desc, path, og='og.jpg'):
+def head(title, desc, path, og='og.jpg', robots=None):
     url = SITE + path
+    robots_c = robots if robots is not None else ('index,follow' if INDEX else 'noindex,nofollow')
     ld = {"@context":"https://schema.org","@type":"GeneralContractor","name":"JD Excavation","description":"Excavation, tunneling and underground utility services in Dallas, Texas.",
           "url": SITE + '/', "telephone": PHONE_T, "image": SITE + '/assets/img/og.jpg', "logo": SITE + '/assets/img/logo.png',
           "address":{"@type":"PostalAddress","addressLocality":"Dallas","addressRegion":"TX","addressCountry":"US"},
@@ -46,7 +47,7 @@ def head(title, desc, path, og='og.jpg'):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta name="robots" content="{'index,follow' if INDEX else 'noindex,nofollow'}">
+<meta name="robots" content="{robots_c}">
 <meta name="google-site-verification" content="BkmHkG7fAfWDZcsc489bnefEAjJFgkm8YVbJFnldvhI" />
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#0f1012">
@@ -54,7 +55,7 @@ def head(title, desc, path, og='og.jpg'):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/img/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/assets/img/favicon.png"><link rel="apple-touch-icon" href="/assets/img/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48"><link rel="icon" type="image/png" href="/assets/img/favicon.png"><link rel="apple-touch-icon" href="/assets/img/favicon.png">
 <link rel="preload" href="/assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={V_CSS}">
 <script type="application/ld+json">{json.dumps(ld)}</script>
@@ -262,13 +263,43 @@ def projects():
 </div></section>
 ''' + band() + contact() + footer()
 
+
+def not_found():
+    return head(
+        'Page not found | JD Excavation',
+        'The page you are looking for could not be found. Return to JD Excavation for excavation and underground utility services in Dallas, Texas.',
+        '/404.html',
+        robots='noindex,nofollow',
+    ) + header('') + f"""
+<section class="phero"><img src="/assets/img/jcb-sunset-1600.webp" alt="" aria-hidden="true"><div class="wrap">
+<p class="crumbs mono"><a href="/">Home</a> / Page not found</p>
+<span class="mono kicker">404</span>
+<h1 style="margin-top:16px">Page <span class="hl">not found</span></h1>
+<p class="lead">The page you are looking for could not be found. It may have been moved, or the link may be incorrect.</p>
+<div class="hero-actions" style="margin-top:26px">
+<a class="btn btn-hv" href="/">Home {I['arrow']}</a>
+<a class="btn btn-ghost" href="/services/">Services</a>
+<a class="btn btn-ghost" href="/projects/">Projects</a>
+<a class="btn btn-ghost" href="tel:{PHONE_T}">{I['phone']} Call {PHONE_D}</a>
+</div>
+</div></section>
+""" + band() + contact() + footer()
+
+def write_favicon():
+    from PIL import Image
+    src = os.path.join(OUT, 'assets', 'img', 'favicon.png')
+    dst = os.path.join(OUT, 'favicon.ico')
+    im = Image.open(src).convert('RGBA')
+    im.save(dst, format='ICO', sizes=[(32, 32), (48, 48)])
+
 def fix_sizes(s):
     return s
 
-pages = {'index.html': home(), 'services/index.html': services(), 'projects/index.html': projects()}
+pages = {'index.html': home(), 'services/index.html': services(), 'projects/index.html': projects(), '404.html': not_found()}
 for p, h in pages.items():
     path = os.path.join(OUT, p); os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8', newline='\n').write(h)
 open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n') if INDEX else 'User-agent: *\nDisallow: /\n')
 open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in ['/', '/services/', '/projects/']) + '</urlset>\n')
-print('built', list(pages))
+write_favicon()
+print('built', list(pages), '+ favicon.ico')

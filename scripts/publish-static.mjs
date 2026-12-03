@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = `${root}dist`
-const entries = ['index.html', 'services', 'projects', 'assets', 'robots.txt', 'sitemap.xml']
-const required = ['index.html', 'services/index.html', 'projects/index.html', 'assets/site.css', 'assets/site.js', 'robots.txt', 'sitemap.xml']
+const entries = ['index.html', 'services', 'projects', 'assets', 'robots.txt', 'sitemap.xml', '404.html', 'favicon.ico', '.htaccess']
+const required = ['index.html', 'services/index.html', 'projects/index.html', 'assets/site.css', 'assets/site.js', 'robots.txt', 'sitemap.xml', '404.html', 'favicon.ico', '.htaccess']
 
 for (const f of required) {
   if (!existsSync(`${root}${f}`)) {
