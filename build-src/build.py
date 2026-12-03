@@ -46,6 +46,7 @@ def head(title, desc, path, og='og.jpg'):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="robots" content="{'index,follow' if INDEX else 'noindex,nofollow'}">
+<meta name="google-site-verification" content="BkmHkG7fAfWDZcsc489bnefEAjJFgkm8YVbJFnldvhI" />
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#0f1012">
 <meta property="og:type" content="website"><meta property="og:site_name" content="JD Excavation">
@@ -174,14 +175,6 @@ def home():
 <div class="coords mono"><span>32.7767° N · 96.7970° W</span><span><b data-count="8" style="font-weight:inherit">8</b> counties served</span><span>Free estimates</span></div>
 </div></section>
 <div class="ticker" aria-hidden="true"><div class="track"><div class="tk">{TICKER}</div><div class="tk" aria-hidden="true">{TICKER}</div></div></div>
-
-<section><div class="wrap">
-<div class="pillars reveal" data-fill>
-<div class="pillar"><span class="n">01</span><b>Safety first</b><p>A safe work environment in every project.</p></div>
-<div class="pillar"><span class="n">02</span><b>Experienced crews</b><p>Skilled teams with proven expertise.</p></div>
-<div class="pillar"><span class="n">03</span><b>Reliable service</b><p>On-time delivery and quality results.</p></div>
-<div class="pillar"><span class="n">04</span><b>Complete solutions</b><p>From excavation to utility installation.</p></div>
-</div></div></section>
 
 <section class="light" id="about"><div class="wrap about">
 <div class="about-img reveal">{img('crew-trench', 'Two JD Excavation crew members working beside a residential trench')}<span class="tag mono">Field crew · Dallas, TX</span></div>
