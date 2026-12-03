@@ -2,6 +2,31 @@
 const mb=document.querySelector('.menu-btn'),dr=document.querySelector('.drawer');
 mb&&mb.addEventListener('click',()=>{const o=dr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 window.__mo=1;const H=document.documentElement,anim=H.classList.contains('anim');
+const themeButton = document.querySelector('.theme-btn');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+if (themeButton) {
+  const applyTheme = (isLight) => {
+    H.dataset.theme = isLight ? 'light' : 'dark';
+    themeButton.setAttribute('aria-pressed', String(isLight));
+    themeColor.content = isLight ? '#f8f5ee' : '#0f1012';
+  };
+
+  applyTheme(H.dataset.theme === 'light');
+  themeButton.hidden = false;
+  themeButton.addEventListener('click', () => {
+    applyTheme(H.dataset.theme !== 'light');
+    try {
+      localStorage.setItem('jd-theme', H.dataset.theme);
+    } catch {
+      // The toggle still works on the current page when storage is unavailable.
+    }
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'jd-theme' || event.key === null) {
+      applyTheme(event.newValue === 'light');
+    }
+  });
+}
 // stagger indexes
 const idx=(sel)=>document.querySelectorAll(sel).forEach(p=>[...p.children].forEach((c,i)=>c.style.setProperty('--d',Math.min(i,8))));
 idx('.hero .wrap');idx('.phero .wrap');idx('.depth');

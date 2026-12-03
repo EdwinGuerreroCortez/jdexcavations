@@ -25,6 +25,7 @@ I = {k: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
  'globe': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
  'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
  'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+ 'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
  'quote': '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
 }.items()}
 
@@ -51,6 +52,7 @@ def head(title, desc, path, og='og.jpg', robots=None):
 <meta name="google-site-verification" content="BkmHkG7fAfWDZcsc489bnefEAjJFgkm8YVbJFnldvhI" />
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#0f1012">
+<script>try{{if(localStorage.getItem('jd-theme')==='light'){{document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#f8f5ee'}}}}catch{{}}</script>
 <meta property="og:type" content="website"><meta property="og:site_name" content="JD Excavation">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/img/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -71,8 +73,11 @@ def header(active):
     return f'''<header class="hdr"><div class="wrap">
 <a class="brand" href="/" aria-label="JD Excavation home"><img src="/assets/img/logo.webp" alt="JD Excavations logo" width="640" height="427"><span>JD Excavation<small>DALLAS · TEXAS</small></span></a>
 <nav class="nav" aria-label="Main">{nav}</nav>
+<div class="hdr-actions">
 <a class="btn btn-hv hdr-cta" href="tel:{PHONE_T}">{I['phone']} {PHONE_D}</a>
+<button class="theme-btn" type="button" aria-label="Light mode" title="Light mode" aria-pressed="false" hidden>{I['sun']}</button>
 <button class="menu-btn" aria-label="Open menu" aria-expanded="false">{I['menu']}</button>
+</div>
 </div><nav class="drawer" aria-label="Mobile">{dl}<a href="tel:{PHONE_T}" class="hl">Call {PHONE_D}</a></nav></header>
 <main id="main">'''
 
