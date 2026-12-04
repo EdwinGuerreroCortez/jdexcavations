@@ -303,3 +303,6 @@ html.anim .ticker:not(.on) .track,html.anim .ticker:not(.on):hover .track{animat
 @media(max-width:959px){
   [data-theme="light"] .hero:after{background:linear-gradient(0deg,var(--asphalt),#f8f5eeef 52%,#f8f5ee00 94%)}
 }
+/* Selects: aspecto propio en todos los navegadores (WebKit pintaba el fondo claro nativo con texto blanco) */
+select{-webkit-appearance:none;appearance:none;padding-right:40px;background-repeat:no-repeat;background-position:right 14px center;background-size:14px 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+[data-theme="light"] select:not([hidden]){background-repeat:no-repeat;background-position:right 14px center;background-size:14px 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
