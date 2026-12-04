@@ -13,8 +13,9 @@ V_CSS, V_JS = ver('site.css'), ver('site.js')
 COUNTIES = ['Dallas','Rockwall','Tarrant','Kaufman','Collin','Ellis','Denton','Johnson']
 TYPES = ['Commercial','Municipal','Infrastructure','Underground Services','Site Preparation','Civil Construction']
 
-def img(name, alt, cls='', sizes='(min-width: 900px) 50vw, 100vw', eager=False, w=1600, h=1000):
-    return (f'<img src="/assets/img/{name}-800.webp" srcset="/assets/img/{name}-800.webp 800w, /assets/img/{name}-1600.webp 1600w" '
+def img(name, alt, cls='', sizes='(min-width: 900px) 50vw, 100vw', eager=False, w=1600, h=1000, thumb=False):
+    small = f'/assets/img/{name}-400.webp 400w, ' if thumb else ''
+    return (f'<img src="/assets/img/{name}-800.webp" srcset="{small}/assets/img/{name}-800.webp 800w, /assets/img/{name}-1600.webp 1600w" '
             f'sizes="{sizes}" alt="{html.escape(alt)}" width="{w}" height="{h}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async"{f" class={cls}" if cls else ""}>')
 
 def phero_img(name):
@@ -245,7 +246,7 @@ def home():
 
 def services():
     def rows(lst, start):
-        return ''.join(f'''<article class="srow reveal" id="{slug(t)}">{img(i, t + ' — JD Excavation', sizes='140px', w=800, h=600)}<div><span class="no">{start+n:02d}</span><h3>{t}</h3><p>{d}</p></div></article>''' for n, (t, d, i) in enumerate(lst))
+        return ''.join(f'''<article class="srow reveal" id="{slug(t)}">{img(i, t + ' — JD Excavation', sizes='140px', w=800, h=600, thumb=True)}<div><span class="no">{start+n:02d}</span><h3>{t}</h3><p>{d}</p></div></article>''' for n, (t, d, i) in enumerate(lst))
     return head('Excavation & Utility Services in Dallas, TX | JD Excavation', "Explore JD Excavation's directional boring, trenching, excavation, tunneling and underground utility services in Dallas, Texas.", '/services/', lcp='jcb-sunset') + header('/services/') + f'''
 <section class="phero">{phero_img('jcb-sunset')}<div class="wrap">
 <p class="crumbs mono"><a href="/">Home</a> / Services</p>
@@ -271,7 +272,7 @@ def services():
 def projects():
     cats = [('all','All'),('trenching','Trenching'),('utilities','Utilities'),('tunneling','Tunneling & access'),('equipment','Equipment')]
     fb = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k, v in cats)
-    items = ''.join(f'<a href="/assets/img/{i}-1600.webp" data-lb data-t="{t}" data-c="{c}"><img src="/assets/img/{i}-800.webp" alt="{html.escape(a)}" loading="lazy" decoding="async" width="800" height="1000"><span>{t}</span></a>' for t, i, a, c in GALLERY)
+    items = ''.join(f'<a href="/assets/img/{i}-1600.webp" data-lb data-t="{t}" data-c="{c}"><img src="/assets/img/{i}-800.webp" srcset="/assets/img/{i}-400.webp 400w, /assets/img/{i}-800.webp 800w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" alt="{html.escape(a)}" loading="lazy" decoding="async" width="800" height="1000"><span>{t}</span></a>' for t, i, a, c in GALLERY)
     return head('Excavation Projects in Dallas, TX | JD Excavation', 'Explore photos of residential trenching, underground utilities, tunneling and directional boring projects by JD Excavation in Dallas, Texas.', '/projects/', lcp='vermeer') + header('/projects/') + f'''
 <section class="phero">{phero_img('vermeer')}<div class="wrap">
 <p class="crumbs mono"><a href="/">Home</a> / Projects</p>
