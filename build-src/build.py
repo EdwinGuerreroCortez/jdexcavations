@@ -33,17 +33,30 @@ I = {k: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
  'quote': '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
 }.items()}
 
+CRUMBS = {'/services/': 'Services', '/projects/': 'Projects'}
+OG_ALT = 'JD Excavation crew and equipment at an excavation job site in Dallas, Texas'
+
 def head(title, desc, path, og='og.jpg', robots=None, lcp=None):
     url = SITE + path
+    noindex = (robots or '').startswith('noindex')
     robots_c = robots if robots is not None else ('index,follow' if INDEX else 'noindex,nofollow')
     lcp_link = (f'<link rel="preload" as="image" href="/assets/img/{lcp}-800.webp" imagesrcset="/assets/img/{lcp}-800.webp 800w, /assets/img/{lcp}-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">\n') if lcp else ''
-    ld = {"@context":"https://schema.org","@type":"GeneralContractor","name":"JD Excavation","description":"Excavation, tunneling and underground utility services in Dallas, Texas.",
+    ld = {"@type":"GeneralContractor","@id": SITE + '/#business',"name":"JD Excavation","description":"Excavation, tunneling and underground utility services in Dallas, Texas.",
           "url": SITE + '/', "telephone": PHONE_T, "image": SITE + '/assets/img/og.jpg', "logo": SITE + '/assets/img/logo.png',
           "address":{"@type":"PostalAddress","addressLocality":"Dallas","addressRegion":"TX","addressCountry":"US"},
           "geo":{"@type":"GeoCoordinates","latitude":32.7767,"longitude":-96.797},
           "areaServed":[{"@type":"AdministrativeArea","name":f"{c} County, TX"} for c in COUNTIES],
           "sameAs":["https://www.jdtunneling.com"],
           "hasOfferCatalog":{"@type":"OfferCatalog","name":"Excavation services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":s[0]}} for s in SERVICES_ALL]}}
+    graph = [ld, {"@type":"WebSite","@id": SITE + '/#website',"url": SITE + '/',"name":"JD Excavation","inLanguage":"en-US","publisher":{"@id": SITE + '/#business'}}]
+    if not noindex:
+        graph.append({"@type":"WebPage","@id": url + '#webpage',"url": url,"name": title,"description": desc,"inLanguage":"en-US",
+                      "isPartOf":{"@id": SITE + '/#website'},"about":{"@id": SITE + '/#business'},"primaryImageOfPage": SITE + '/assets/img/' + og})
+    if path in CRUMBS:
+        graph.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item": SITE + '/'},
+                      {"@type":"ListItem","position":2,"name": CRUMBS[path],"item": url}]})
+    ld = {"@context":"https://schema.org","@graph": graph}
+    canonical = '' if noindex else f'<link rel="canonical" href="{url}">\n'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -55,13 +68,12 @@ def head(title, desc, path, og='og.jpg', robots=None, lcp=None):
 <meta name="description" content="{html.escape(desc)}">
 <meta name="robots" content="{robots_c}">
 <meta name="google-site-verification" content="BkmHkG7fAfWDZcsc489bnefEAjJFgkm8YVbJFnldvhI" />
-<link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0f1012">
+{canonical}<meta name="theme-color" content="#0f1012">
 <script>try{{if(localStorage.getItem('jd-theme')==='light'){{document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#f8f5ee'}}}}catch{{}}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="JD Excavation">
+<meta property="og:type" content="website"><meta property="og:site_name" content="JD Excavation"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/img/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/img/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{OG_ALT}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="{SITE}/assets/img/{og}"><meta name="twitter:image:alt" content="{OG_ALT}">
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48"><link rel="icon" type="image/png" href="/assets/img/favicon.png"><link rel="apple-touch-icon" href="/assets/img/favicon.png">
 {lcp_link}<link rel="preload" href="/assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={V_CSS}">
@@ -234,7 +246,7 @@ def home():
 def services():
     def rows(lst, start):
         return ''.join(f'''<article class="srow reveal" id="{slug(t)}">{img(i, t + ' — JD Excavation', sizes='140px', w=800, h=600)}<div><span class="no">{start+n:02d}</span><h3>{t}</h3><p>{d}</p></div></article>''' for n, (t, d, i) in enumerate(lst))
-    return head('Our Services | JD Excavation', "Explore JD Excavation's directional boring, trenching, excavation, tunneling and underground utility services in Dallas, Texas.", '/services/', lcp='jcb-sunset') + header('/services/') + f'''
+    return head('Excavation & Utility Services in Dallas, TX | JD Excavation', "Explore JD Excavation's directional boring, trenching, excavation, tunneling and underground utility services in Dallas, Texas.", '/services/', lcp='jcb-sunset') + header('/services/') + f'''
 <section class="phero">{phero_img('jcb-sunset')}<div class="wrap">
 <p class="crumbs mono"><a href="/">Home</a> / Services</p>
 <span class="mono kicker">Dallas, Texas</span><h1 style="margin-top:16px">Excavation &amp;<br><span class="hl">underground</span> services</h1>
@@ -260,7 +272,7 @@ def projects():
     cats = [('all','All'),('trenching','Trenching'),('utilities','Utilities'),('tunneling','Tunneling & access'),('equipment','Equipment')]
     fb = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k, v in cats)
     items = ''.join(f'<a href="/assets/img/{i}-1600.webp" data-lb data-t="{t}" data-c="{c}"><img src="/assets/img/{i}-800.webp" alt="{html.escape(a)}" loading="lazy" decoding="async" width="800" height="1000"><span>{t}</span></a>' for t, i, a, c in GALLERY)
-    return head('Projects | JD Excavation', 'Explore photos of residential trenching, underground utilities, tunneling and directional boring projects by JD Excavation in Dallas, Texas.', '/projects/', lcp='vermeer') + header('/projects/') + f'''
+    return head('Excavation Projects in Dallas, TX | JD Excavation', 'Explore photos of residential trenching, underground utilities, tunneling and directional boring projects by JD Excavation in Dallas, Texas.', '/projects/', lcp='vermeer') + header('/projects/') + f'''
 <section class="phero">{phero_img('vermeer')}<div class="wrap">
 <p class="crumbs mono"><a href="/">Home</a> / Projects</p>
 <span class="mono kicker">Dallas, Texas</span><h1 style="margin-top:16px">Our <span class="hl">projects</span></h1>
@@ -305,11 +317,13 @@ def write_favicon():
 def fix_sizes(s):
     return s
 
+import datetime
+LASTMOD = datetime.date.today().isoformat()
 pages = {'index.html': home(), 'services/index.html': services(), 'projects/index.html': projects(), '404.html': not_found()}
 for p, h in pages.items():
     path = os.path.join(OUT, p); os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8', newline='\n').write(h)
 open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n') if INDEX else 'User-agent: *\nDisallow: /\n')
-open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in ['/', '/services/', '/projects/']) + '</urlset>\n')
+open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{LASTMOD}</lastmod></url>' for u in ['/', '/services/', '/projects/']) + '</urlset>\n')
 write_favicon()
 print('built', list(pages), '+ favicon.ico')
