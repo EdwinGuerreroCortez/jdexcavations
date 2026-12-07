@@ -79,10 +79,28 @@ fb.forEach(b=>b.addEventListener('click',()=>{
 const lb=document.querySelector('.lb');if(lb){const li=lb.querySelector('img'),lp=lb.querySelector('p');
 document.querySelectorAll('[data-lb]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();li.src=a.href;li.alt=a.querySelector('img').alt;lp.textContent=a.dataset.t||'';lb.classList.add('open')}));
 const close=()=>lb.classList.remove('open');lb.addEventListener('click',e=>{if(e.target!==li)close()});addEventListener('keydown',e=>e.key==='Escape'&&close())}
-// fill last row: last visible item spans the remaining columns
-const fill=()=>document.querySelectorAll('[data-fill]').forEach(g=>{const cs=getComputedStyle(g);if(cs.display!=='grid')return;const cols=cs.gridTemplateColumns.split(' ').filter(Boolean).length;
-const kids=[...g.children].filter(k=>!k.hidden);kids.forEach(k=>{k.classList.remove('fill-end');k.style.removeProperty('--fill-span')});if(cols<2||!kids.length)return;
-const r=kids.length%cols;if(r){const last=kids[kids.length-1];last.classList.add('fill-end');last.style.setProperty('--fill-span',`span ${cols-r+1}`)}});
+// Fill the remaining space in the last row.
+const fill = () => document.querySelectorAll('[data-fill]').forEach(grid => {
+  const cards = [...grid.children];
+  // A span from a wider layout can create implicit columns after a resize.
+  for (const card of cards) {
+    card.classList.remove('fill-end');
+    card.style.removeProperty('--fill-span');
+  }
+
+  const style = getComputedStyle(grid);
+  if (style.display !== 'grid') return;
+  const columns = style.gridTemplateColumns.split(' ').filter(Boolean).length;
+  if (columns < 2) return;
+
+  const visible = cards.filter(card => !card.hidden);
+  const remainder = visible.length % columns;
+  if (remainder === 0) return;
+
+  const last = visible[visible.length - 1];
+  last.classList.add('fill-end');
+  last.style.setProperty('--fill-span', `span ${columns - remainder + 1}`);
+});
 fill();addEventListener('resize',fill);fb.forEach(b=>b.addEventListener('click',fill));
 document.querySelectorAll('[data-year]').forEach(n=>n.textContent=new Date().getFullYear());
 })();
