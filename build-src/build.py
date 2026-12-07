@@ -113,6 +113,7 @@ def footer():
 <a class="fe-badge" href="https://wa.me/{WA}?text=Hi%20JD%20Excavation%2C%20I%27d%20like%20a%20free%20estimate." target="_blank" rel="noopener" aria-label="Free estimates — request on WhatsApp"><img src="/assets/img/fe-badge.webp" alt="JD Excavations Free Estimates" width="240" height="240"></a>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button aria-label="Close">×</button><img alt=""><p></p></div>
 <script src="/assets/site.js?v={V_JS}" defer></script>
+<!-- Chatbot WebLab --><script src="https://weblab-chatbot-backend-dxxn.onrender.com/api/chatbot-integration/de7cf6a0-39f8-4ef9-a8e5-b0cbdbe0be27/install" async></script>
 </body></html>'''
 
 def slug(s): return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')

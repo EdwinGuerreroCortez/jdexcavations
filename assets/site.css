@@ -186,11 +186,11 @@ body:has(.lb.open) .fe-badge{display:none}
 
 /* v3.3: only the floating Free Estimates badge (dock removed) */
 footer{padding-bottom:110px}@media(min-width:960px){footer{padding-bottom:56px}}
-.fe-badge{right:14px;bottom:16px;width:72px;height:72px;box-shadow:0 8px 24px #000a,0 0 0 3px #ffc20e;animation:fe-bob 3.2s ease-in-out infinite,fe-pulse 2.4s ease-out infinite}
+.fe-badge{right:24px;bottom:112px;width:72px;height:72px;box-shadow:0 8px 24px #000a,0 0 0 3px #ffc20e;animation:fe-bob 3.2s ease-in-out infinite,fe-pulse 2.4s ease-out infinite}
 .fe-badge img{animation:fe-spin 14s linear infinite}
 @keyframes fe-pulse{0%{box-shadow:0 8px 24px #000a,0 0 0 3px #ffc20e,0 0 0 3px #ffc20e88}70%{box-shadow:0 8px 24px #000a,0 0 0 3px #ffc20e,0 0 0 16px #ffc20e00}100%{box-shadow:0 8px 24px #000a,0 0 0 3px #ffc20e,0 0 0 16px #ffc20e00}}
 @keyframes fe-spin{0%,80%{rotate:0deg}90%{rotate:-8deg}100%{rotate:0deg}}
-@media(min-width:960px){.fe-badge{right:28px;bottom:28px;width:92px;height:92px}}
+@media(min-width:960px){.fe-badge{right:14px;bottom:116px;width:92px;height:92px}}
 @media(prefers-reduced-motion:reduce){.fe-badge,.fe-badge img{animation:none}}
 
 /* ===== motion system v3.4 — one easing, short durations, transform/opacity only ===== */
