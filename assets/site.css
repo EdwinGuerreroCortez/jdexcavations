@@ -306,3 +306,10 @@ html.anim .ticker:not(.on) .track,html.anim .ticker:not(.on):hover .track{animat
 /* Selects: aspecto propio en todos los navegadores (WebKit pintaba el fondo claro nativo con texto blanco) */
 select{-webkit-appearance:none;appearance:none;padding-right:40px;background-repeat:no-repeat;background-position:right 14px center;background-size:14px 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
 [data-theme="light"] select:not([hidden]){background-repeat:no-repeat;background-position:right 14px center;background-size:14px 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+/* Chatbot WebLab a la izquierda: el install script solo trae bottom-right (configurado en el panel), se voltea con CSS */
+iframe#chatbot_de7cf6a0-39f8-4ef9-a8e5-b0cbdbe0be27:not([style*="width: 100%"]){left:20px!important;right:auto!important}
+#chatbot_badge_de7cf6a0-39f8-4ef9-a8e5-b0cbdbe0be27{left:24px!important;right:auto!important}
+body>div[style*="z-index: 2147483646"]{left:112px!important;right:auto!important}
+body>div[style*="z-index: 2147483646"]>div[style*="position: absolute"]{left:-8px!important;right:auto!important;border-right:none!important;border-top:none!important;border-left:1.5px solid #e2e8f0!important;border-bottom:1.5px solid #e2e8f0!important}
+@media(max-width:480px){body>div[style*="z-index: 2147483646"]{left:14px!important}
+body>div[style*="z-index: 2147483646"]>div[style*="position: absolute"]{left:20px!important;border-left:none!important;border-right:1.5px solid #e2e8f0!important}}
