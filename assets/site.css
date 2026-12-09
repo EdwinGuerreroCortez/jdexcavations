@@ -432,3 +432,13 @@ body:has(.lb.open) > :is(iframe#chatbot_de7cf6a0-39f8-4ef9-a8e5-b0cbdbe0be27, #c
   /* Keep the launcher's automatic greeting clear of the page's primary actions. */
   body > div[style*="z-index: 2147483646"] { display: none !important; }
 }
+
+/* projects: Dropbox video cards + video in the lightbox */
+.masonry a video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:#111;transition:transform 600ms var(--ease)}
+.masonry a:hover video{transform:scale(1.04)}
+.masonry a .play{position:absolute;z-index:1;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--hv);box-shadow:0 8px 24px #0008;pointer-events:none}
+.masonry a .play:before{content:"";position:absolute;top:50%;left:50%;margin:-11px 0 0 -6px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #111}
+.lb video{max-width:100%;max-height:82vh;width:auto;height:auto;min-width:0;object-fit:contain;border-radius:10px;background:#000}
+.lb img[hidden],.lb video[hidden]{display:none!important}
+@media(max-width:699px){.lb video{max-height:100%}.masonry a .play{width:48px;height:48px;margin:-24px 0 0 -24px}}
+.masonry a [data-src]{opacity:0;transition:opacity 500ms var(--ease),transform 600ms var(--ease)}.masonry a [data-src].ld{opacity:1}
