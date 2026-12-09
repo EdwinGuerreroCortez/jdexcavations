@@ -270,10 +270,44 @@ def services():
 </div></section>
 ''' + band() + contact() + footer()
 
+# Trabajos recientes (dic 2026): fotos y videos enlazados directamente desde la carpeta compartida de Dropbox del cliente
+# (no se guardan en el repo). Si el enlace de Dropbox se revoca o cambia, estos archivos dejan de verse.
+# Van con data-src: site.js los carga de 3 en 3 (Dropbox muestra «Link Temporarily Disabled» si recibe ~12+ peticiones simultáneas).
+DBX = 'https://www.dropbox.com/scl/fo/oyhaokmmja1j2g55g8eww/AD6A43brCnrXoLUOWhkWYJ8?rlkey=6xheruix298rofws4l93zinmv&raw=1&preview='
+# (tipo, archivo url-encoded, título, alt/aria, categorías extra, ancho, alto)
+RECENT = [
+ ('v','WhatsApp%20Video%202026-12-09%20at%209.52.05%20AM.mp4','Trenching Along a Fence Line','Video of a fresh utility trench dug through a lawn along a backyard fence','trenching',576,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%209.52.11%20AM.jpeg','Front Yard Utility Trench','Utility trench across a front yard, fenced off with orange safety netting and caution tape','trenching',1024,768),
+ ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM.jpeg','Protected Trench Work Zone','Open trench and excavated soil in a residential yard with orange safety fencing and pipe sections','trenching',1024,768),
+ ('v','WhatsApp%20Video%202026-12-09%20at%2010.02.11%20AM.mp4','Front Yard Excavation','Video walkthrough of an excavation job in the front yard of a single-story home','trenching',576,1024),
+ ('v','WhatsApp%20Video%202026-12-09%20at%2010.02.22%20AM.mp4','Commercial Site Excavation','Video of a skid steer working behind orange safety fencing at a commercial building','equipment',576,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%2010.01.53%20AM.jpeg','Slab Access Cut','Square access opening cut into a concrete patio slab beside a brick wall','tunneling',768,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%2010.02.18%20AM.jpeg','Trench Beside an Apartment Building','Narrow trench along an apartment building walkway, covered with black plastic and orange safety netting','trenching',768,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%2010.01.54%20AM.jpeg','Slab Restoration','Freshly patched concrete slab with pipe cleanout caps beside a brick column','tunneling',768,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%2010.01.58%20AM.jpeg','Under-Slab Plumbing Trench','White PVC plumbing installed in a trench cut through a commercial concrete floor','utilities',768,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%2010.02.17%20AM.jpeg','Apartment Utility Excavation','Excavated soil covered with black plastic beside an apartment building entrance','trenching',1024,768),
+ ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM%20%281%29.jpeg','Sewer Line Trench','Deep trench running across a front yard toward a brick house, with caution tape and a plywood cover','trenching',768,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM%20%283%29.jpeg','Interior Slab Trenching','Worker inside a building where several trenches have been cut through the concrete floor around PVC pipe stubs','utilities',768,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM%20%282%29.jpeg','Trench to the House','Long open trench leading to the front door of a brick home, marked with caution tape','trenching',768,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM%20%284%29.jpeg','Pipe Laid in a Trench','White pipe laid at the bottom of a narrow trench through a lawn','utilities',768,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM%20%285%29.jpeg','Yard Line Replacement','Open trench with exposed white pipe next to a sidewalk, marked with caution tape','utilities',768,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM%20%287%29.jpeg','Conduit Trench','Narrow trench with gray pipe running through a residential yard next to a sidewalk','utilities',576,1024),
+ ('i','WhatsApp%20Image%202026-12-09%20at%2010.02.17%20AM%20%281%29.jpeg','Apartment Walkway Trench','Trench along an apartment complex walkway, marked with yellow caution tape','trenching',768,1024)]
+
+def recent_item(k, f, t, a, c, w, h):
+    u = html.escape(DBX + f)
+    if k == 'v':
+        return (f'<a href="{u}" data-lb data-v data-t="{html.escape(t)}" data-c="recent {c}" class="vcard" aria-label="Play video: {html.escape(a)}">'
+                f'<video data-src="{u}#t=0.1" muted playsinline preload="metadata" disablepictureinpicture tabindex="-1" aria-hidden="true" width="{w}" height="{h}"></video>'
+                f'<i class="play" aria-hidden="true"></i><span>{html.escape(t)} · Video</span></a>')
+    return (f'<a href="{u}" data-lb data-t="{html.escape(t)}" data-c="recent {c}"><img data-src="{u}" alt="{html.escape(a)}" loading="lazy" decoding="async" width="{w}" height="{h}"><span>{html.escape(t)}</span></a>')
+
 def projects():
-    cats = [('all','All'),('trenching','Trenching'),('utilities','Utilities'),('tunneling','Tunneling & access'),('equipment','Equipment')]
+    cats = [('all','All'),('recent','Recent work'),('trenching','Trenching'),('utilities','Utilities'),('tunneling','Tunneling & access'),('equipment','Equipment')]
     fb = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k, v in cats)
     items = ''.join(f'<a href="/assets/img/{i}-1600.webp" data-lb data-t="{t}" data-c="{c}"><img src="/assets/img/{i}-800.webp" srcset="/assets/img/{i}-400.webp 400w, /assets/img/{i}-800.webp 800w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" alt="{html.escape(a)}" loading="lazy" decoding="async" width="800" height="1000"><span>{t}</span></a>' for t, i, a, c in GALLERY)
+    items = ''.join(recent_item(*r) for r in RECENT) + items
+    total = len(RECENT) + len(GALLERY)
     return head('Excavation Projects in Dallas, TX | JD Excavation', 'Explore photos of residential trenching, underground utilities, tunneling and directional boring projects by JD Excavation in Dallas, Texas.', '/projects/', lcp='vermeer') + header('/projects/') + f'''
 <section class="phero">{phero_img('vermeer')}<div class="wrap">
 <p class="crumbs mono"><a href="/">Home</a> / Projects</p>
@@ -281,7 +315,7 @@ def projects():
 <p class="lead">Explore photos of residential trenching, underground utilities, and directional boring.</p>
 </div></section>
 <section><div class="wrap">
-<div class="sec-head"><div><span class="mono kicker">Project gallery</span><h2 style="margin-top:14px">In the field</h2></div><span class="mono" style="color:var(--mute)"><b data-count="{len(GALLERY)}" style="font-weight:inherit">{len(GALLERY)}</b> photos · tap to enlarge</span></div>
+<div class="sec-head"><div><span class="mono kicker">Project gallery</span><h2 style="margin-top:14px">In the field</h2></div><span class="mono" style="color:var(--mute)"><b data-count="{total}" style="font-weight:inherit">{total}</b> photos &amp; videos · tap to enlarge</span></div>
 <div class="filters" role="toolbar" aria-label="Filter projects">{fb}</div>
 <div class="masonry" data-fill>{items}</div>
 </div></section>
