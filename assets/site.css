@@ -442,3 +442,35 @@ body:has(.lb.open) > :is(iframe#chatbot_de7cf6a0-39f8-4ef9-a8e5-b0cbdbe0be27, #c
 .lb img[hidden],.lb video[hidden]{display:none!important}
 @media(max-width:699px){.lb video{max-height:100%}.masonry a .play{width:48px;height:48px;margin:-24px 0 0 -24px}}
 .masonry a [data-src]{opacity:0;transition:opacity 500ms var(--ease),transform 600ms var(--ease)}.masonry a [data-src].ld{opacity:1}
+
+/* Modo claro v2 — Concreto gris frío (dic 2026). Solo [data-theme="light"]; el modo oscuro no cambia. */
+:root[data-theme="light"]{
+  --asphalt:#eceff2;--graphite:#dfe4e9;--concrete:#d1d8df;--bone:#f9fafb;
+  --ink:#12161b;--mute:#3f4854;--line:#aeb8c3;--control-line:#5d6977;--accent-text:#6f4a00;
+  --steel-dark:#232a32;
+}
+:root[data-theme="light"] :is(.hdr,.drawer){background:#f9fafbf2;border-color:var(--line)}
+:root[data-theme="light"] .hdr{border-bottom:3px solid var(--hv)}
+:root[data-theme="light"] .hdr.scrolled{background:#f9fafb;box-shadow:0 8px 22px #1c243020}
+:root[data-theme="light"] .hero:after{background:linear-gradient(90deg,#eceff2 0%,#eceff2e6 28%,#eceff278 50%,#eceff200 76%),linear-gradient(0deg,#eceff2 0%,#eceff200 22%)}
+:root[data-theme="light"] .phero:after{background:linear-gradient(90deg,#eceff2 0%,#eceff2e6 36%,#eceff266 70%,#eceff21a),linear-gradient(0deg,#eceff2,#eceff200 45%)}
+:root[data-theme="light"] :is(.hero,.phero) h1{color:#12161b}
+:root[data-theme="light"] :is(.card,.step,.eq,.srow,.info-list a,.info-list div){background:var(--bone);border-color:var(--line);box-shadow:0 6px 18px #1c24301a}
+:root[data-theme="light"] .light{background:var(--concrete)}
+:root[data-theme="light"] .light .kicker{color:var(--accent-text)}
+:root[data-theme="light"] .light .lead{color:var(--mute)}
+/* Botones: primario amarillo con borde oscuro; secundario acero oscuro */
+:root[data-theme="light"] .btn-hv{background:var(--hv);color:#111;border-color:#111;box-shadow:0 3px 0 #111}
+:root[data-theme="light"] .btn-hv:hover{background:#ffd34d}
+:root[data-theme="light"] .btn-ghost{background:var(--steel-dark);color:#fff;border-color:var(--steel-dark)}
+:root[data-theme="light"] .btn-ghost:hover{background:#12161b;color:var(--hv);border-color:#12161b}
+:root[data-theme="light"] .filters button[aria-pressed=true]{background:var(--hv);color:#111;border-color:#111}
+:root[data-theme="light"] .nav a:hover,:root[data-theme="light"] .nav a[aria-current]{color:#111;background:var(--hv)}
+/* Footer acero */
+:root[data-theme="light"] footer{background:var(--steel-dark);color:#c8cfd7;border-color:var(--steel-dark)}
+:root[data-theme="light"] .f-grid h4{color:#fff}
+:root[data-theme="light"] .f-grid a:hover{color:var(--hv)}
+:root[data-theme="light"] .f-bottom{border-color:#ffffff22}
+@media(max-width:959px){
+  :root[data-theme="light"] .hero:after{background:linear-gradient(0deg,#eceff2 0%,#eceff2e6 40%,#eceff28c 62%,#eceff200 92%)}
+}

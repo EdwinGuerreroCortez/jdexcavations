@@ -70,7 +70,7 @@ def head(title, desc, path, og='og.jpg', robots=None, lcp=None):
 <meta name="robots" content="{robots_c}">
 <meta name="google-site-verification" content="BkmHkG7fAfWDZcsc489bnefEAjJFgkm8YVbJFnldvhI" />
 {canonical}<meta name="theme-color" content="#0f1012">
-<script>try{{if(localStorage.getItem('jd-theme')==='light'){{document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#f8f5ee'}}}}catch{{}}</script>
+<script>try{{if(localStorage.getItem('jd-theme')==='light'){{document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#f9fafb'}}}}catch{{}}</script>
 <meta property="og:type" content="website"><meta property="og:site_name" content="JD Excavation"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/img/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{OG_ALT}">

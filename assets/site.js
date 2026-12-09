@@ -8,7 +8,7 @@ if (themeButton) {
   const applyTheme = (isLight) => {
     H.dataset.theme = isLight ? 'light' : 'dark';
     themeButton.setAttribute('aria-pressed', String(isLight));
-    themeColor.content = isLight ? '#f8f5ee' : '#0f1012';
+    themeColor.content = isLight ? '#f9fafb' : '#0f1012';
   };
 
   applyTheme(H.dataset.theme === 'light');
