@@ -291,7 +291,6 @@ RECENT = [
  ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM%20%282%29.jpeg','Trench to the House','Long open trench leading to the front door of a brick home, marked with caution tape','trenching',768,1024),
  ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM%20%284%29.jpeg','Pipe Laid in a Trench','White pipe laid at the bottom of a narrow trench through a lawn','utilities',768,1024),
  ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM%20%285%29.jpeg','Yard Line Replacement','Open trench with exposed white pipe next to a sidewalk, marked with caution tape','utilities',768,1024),
- ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM%20%286%29.jpeg','Walkway Trench Protection','Trench beside a building walkway, protected with black plastic sheeting and orange safety netting','trenching',768,1024),
  ('i','WhatsApp%20Image%202026-12-09%20at%209.52.16%20AM%20%287%29.jpeg','Conduit Trench','Narrow trench with gray pipe running through a residential yard next to a sidewalk','utilities',576,1024),
  ('i','WhatsApp%20Image%202026-12-09%20at%2010.02.17%20AM%20%281%29.jpeg','Apartment Walkway Trench','Trench along an apartment complex walkway, marked with yellow caution tape','trenching',768,1024)]
 
