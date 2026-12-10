@@ -89,7 +89,7 @@ def header(active):
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in links)
     dl = ''.join(f'<a href="{h}">{t}</a>' for h, t in links)
     return f'''<header class="hdr"><div class="wrap">
-<a class="brand" href="/" aria-label="JD Excavation home"><img src="/assets/img/logo.webp" alt="JD Excavations logo" width="640" height="427"><span>JD Excavation<small>DALLAS · TEXAS</small></span></a>
+<a class="brand" href="/" aria-label="JD Excavation home"><img src="/assets/img/logo-emblema-128.webp" srcset="/assets/img/logo-emblema-128.webp 1x, /assets/img/logo-emblema-256.webp 2x, /assets/img/logo-emblema-384.webp 3x" alt="JD Excavations logo" width="128" height="93"><span>JD Excavation<small>DALLAS · TEXAS</small></span></a>
 <nav class="nav" aria-label="Main">{nav}</nav>
 <div class="hdr-actions">
 <a class="btn btn-hv hdr-cta" href="tel:{PHONE_T}">{I['phone']} {PHONE_D}</a>
@@ -103,7 +103,7 @@ def footer():
     return f'''</main>
 <footer><div class="wrap">
 <div class="f-grid">
-<div class="f-logo"><img src="/assets/img/logo.webp" alt="JD Excavations logo" width="640" height="427" loading="lazy"><p>Excavation, tunneling and underground utility services for commercial and infrastructure projects in Dallas and surrounding counties.</p></div>
+<div class="f-logo"><img src="/assets/img/logo-emblema-256.webp" srcset="/assets/img/logo-emblema-256.webp 1x, /assets/img/logo-emblema-384.webp 2x" alt="JD Excavations logo" width="256" height="186" loading="lazy"><p>Excavation, tunneling and underground utility services for commercial and infrastructure projects in Dallas and surrounding counties.</p></div>
 <div><h4>NAVIGATE</h4><ul><li><a href="/">Home</a></li><li><a href="/#about">About Us</a></li><li><a href="/services/">Services</a></li><li><a href="/#equipment">Equipment</a></li><li><a href="/projects/">Projects</a></li><li><a href="/#contact">Contact</a></li></ul></div>
 <div><h4>SERVICES</h4><ul><li><a href="/services/#directional-boring">Directional Boring</a></li><li><a href="/services/#utility-trenching">Trenching</a></li><li><a href="/services/#excavation">Excavation</a></li><li><a href="/services/#pipe-rehabilitation-repairs">Pipe Rehabilitation</a></li><li><a href="/services/#tunneling">Tunneling</a></li></ul></div>
 <div><h4>CONTACT</h4><ul><li><a href="tel:{PHONE_T}">{PHONE_D}</a></li><li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.jdtunneling.com" target="_blank" rel="noopener">www.jdtunneling.com</a></li><li>Dallas, Texas</li></ul></div>

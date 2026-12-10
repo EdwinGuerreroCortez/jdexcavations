@@ -21,7 +21,7 @@ p{margin:0}.lead{font-size:clamp(17px,2vw,20px);color:#c9cbcf;max-width:56ch}
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:#0f1012e6;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{height:46px;width:auto;mix-blend-mode:screen}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{height:46px;width:auto}
 .brand span{font-stretch:70%;font-weight:800;font-size:20px;letter-spacing:.02em;text-transform:uppercase;line-height:1}.brand small{display:block;font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.16em;font-weight:500;margin-top:3px}
 .nav{display:none;gap:4px}.nav a{text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;color:#d5d6d9}.nav a:hover,.nav a[aria-current]{color:#111;background:var(--hv)}
 .hdr-cta{display:none}
@@ -117,7 +117,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--hv);outline-offs
 /* footer */
 footer{background:#0a0a0b;border-top:1px solid #ffffff12;padding:56px 0 120px;color:#a9acb2;font-size:15px}
 .f-grid{display:grid;gap:30px}.f-grid h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:#fff;margin:0 0 14px;font-weight:500}.f-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.f-grid a{text-decoration:none}.f-grid a:hover{color:var(--hv)}
-.f-logo img{height:86px;width:auto;mix-blend-mode:screen;margin-bottom:12px}
+.f-logo img{height:86px;width:auto;margin-bottom:12px}
 .f-bottom{margin-top:40px;padding-top:20px;border-top:1px solid #ffffff12;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px}
 @media(min-width:600px){.f-grid{grid-template-columns:1fr 1fr}}@media(min-width:800px){.f-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}@media(min-width:960px){footer{padding-bottom:56px}}
 /* sticky mobile bar */
@@ -273,7 +273,6 @@ html.anim .ticker:not(.on) .track,html.anim .ticker:not(.on):hover .track{animat
 [data-theme="light"] :is(.hdr,.drawer){background:#f8f5eef5;border-color:var(--line)}
 [data-theme="light"] .hdr.scrolled{background:var(--asphalt);box-shadow:0 6px 20px #24211c18}
 [data-theme="light"] .drawer a{border-color:var(--line)}
-[data-theme="light"] :is(.brand img,.f-logo img){mix-blend-mode:normal;border-radius:8px}
 [data-theme="light"] :is(.nav a,.menu-btn,.theme-btn,.filters button){color:var(--ink)}
 [data-theme="light"] :is(.menu-btn,.theme-btn,.filters button,input,select,textarea){border-color:var(--control-line)}
 [data-theme="light"] :is(.theme-btn:hover,.theme-btn[aria-pressed=true],.filters button[aria-pressed=true]){border-color:var(--hv)}
