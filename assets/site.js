@@ -87,16 +87,16 @@ document.querySelectorAll('[data-lb]').forEach(a=>a.addEventListener('click',e=>
 const close=()=>{lb.classList.remove('open');stopVideo()};lb.addEventListener('click',e=>{if(e.target!==li&&e.target!==lv)close()});addEventListener('keydown',e=>e.key==='Escape'&&close())}
 // Dropbox-hosted media ([data-src]): load a few at a time and retry, because Dropbox temporarily
 // disables a shared link when it gets a burst of parallel requests.
-const dq=document.querySelectorAll('[data-src]');
+const dq=document.querySelectorAll('img[data-src]');
 if(dq.length){let active=0;const queue=[],MAX=3;
   const pump=()=>{while(active<MAX&&queue.length){active++;load(queue.shift(),0)}};
-  const load=(el,tries)=>{const isV=el.tagName==='VIDEO',ev=isV?'loadedmetadata':'load';
-    const off=()=>{el.removeEventListener(ev,ok);el.removeEventListener('error',bad)};
+  const load=(el,tries)=>{
+    const off=()=>{el.removeEventListener('load',ok);el.removeEventListener('error',bad)};
     const ok=()=>{off();el.classList.add('ld');active--;pump()};
-    const bad=()=>{off();if(tries<3){el.removeAttribute('src');if(isV)el.load();setTimeout(()=>load(el,tries+1),2500*(tries+1))}else{active--;pump()}};
-    el.addEventListener(ev,ok);el.addEventListener('error',bad);el.src=el.dataset.src};
+    const bad=()=>{off();if(tries<3){el.removeAttribute('src');setTimeout(()=>load(el,tries+1),2500*(tries+1))}else{active--;pump()}};
+    el.addEventListener('load',ok);el.addEventListener('error',bad);el.src=el.dataset.src};
   const take=el=>{if(el.dataset.q)return;el.dataset.q=1;queue.push(el);pump()};
-  if('IntersectionObserver' in window){const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){dio.unobserve(e.target);take(e.target)}}),{rootMargin:'400px 0px'});dq.forEach(el=>dio.observe(el))}
+  if('IntersectionObserver' in window){const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){dio.unobserve(e.target);take(e.target)}}),{rootMargin:'200px 0px'});dq.forEach(el=>dio.observe(el))}
   else dq.forEach(take)}
 // Fill the remaining space in the last row.
 const fill = () => document.querySelectorAll('[data-fill]').forEach(grid => {

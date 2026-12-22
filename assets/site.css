@@ -473,3 +473,35 @@ body:has(.lb.open) > :is(iframe#chatbot_de7cf6a0-39f8-4ef9-a8e5-b0cbdbe0be27, #c
 @media(max-width:959px){
   :root[data-theme="light"] .hero:after{background:linear-gradient(0deg,#eceff2 0%,#eceff2e6 40%,#eceff28c 62%,#eceff200 92%)}
 }
+
+/* Clickable service rows & dedicated service landing pages */
+.srow-link{text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+.srow-link:hover{transform:translateY(-2px);border-color:var(--hv)}
+.srow-link .more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8a6000;font-weight:700}
+.srow.dark{background:var(--graphite);border-color:var(--line)}
+.srow.dark h3{color:#fff}
+.srow.dark p{color:#b6b9bf}
+.srow.dark .no,.srow.dark .more{color:var(--hv)}
+:root[data-theme="light"] .srow.dark h3{color:var(--ink)}
+:root[data-theme="light"] .srow.dark p{color:var(--mute)}
+:root[data-theme="light"] .srow.dark .no,:root[data-theme="light"] .srow.dark .more{color:var(--accent-text)}
+
+.svc-detail{display:grid;gap:34px;align-items:center}
+.svc-detail-img{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#222}
+.svc-detail-img img{width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.svc-detail{grid-template-columns:1.05fr 1fr;gap:56px}}
+
+.rel-grid{display:grid;gap:14px}
+@media(min-width:700px){.rel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rel-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--graphite);text-decoration:none;transition:transform .2s,border-color .2s}
+.rel-card:hover{transform:translateY(-2px);border-color:var(--hv)}
+.rel-card h3{font-size:22px;color:#fff}
+.rel-card p{color:#b6b9bf;font-size:15px}
+.rel-card .more{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--hv)}
+:root[data-theme="light"] .rel-card{background:var(--bone);border-color:var(--line);box-shadow:0 6px 18px #1c24301a}
+:root[data-theme="light"] .rel-card h3{color:var(--ink)}
+:root[data-theme="light"] .rel-card p{color:var(--mute)}
+:root[data-theme="light"] .rel-card .more{color:var(--accent-text)}
+
+.masonry a.vcard{background:radial-gradient(circle at 50% 45%,#26282e,#121316)}
+.masonry a.vcard video{opacity:1}
