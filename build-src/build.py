@@ -493,7 +493,7 @@ def footer():
 <footer><div class="wrap">
 <div class="f-grid">
 <div class="f-logo"><img src="/assets/img/logo-emblema-256.webp" srcset="/assets/img/logo-emblema-256.webp 1x, /assets/img/logo-emblema-384.webp 2x" alt="JD Excavations logo" width="256" height="186" loading="lazy" decoding="async"><p>Excavation, tunneling and underground utility services for commercial and infrastructure projects in Dallas and surrounding counties.</p></div>
-<div><h4>NAVIGATE</h4><ul><li><a href="/">Home</a></li><li><a href="/about/">About Us</a></li><li><a href="/services/">Services</a></li><li><a href="/#equipment">Equipment</a></li><li><a href="/projects/">Projects</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><h4>NAVIGATE</h4><ul><li><a href="/">Home</a></li><li><a href="/about/">About Us</a></li><li><a href="/services/">Services</a></li><li><a href="/#equipment">Equipment</a></li><li><a href="/projects/">Projects</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li></ul></div>
 <div><h4>SERVICES</h4><ul><li><a href="/services/directional-boring/">Directional Boring</a></li><li><a href="/services/utility-trenching/">Utility Trenching</a></li><li><a href="/services/excavation/">Excavation</a></li><li><a href="/services/pipe-rehabilitation-repairs/">Pipe Rehabilitation</a></li><li><a href="/services/tunneling/">Tunneling</a></li></ul></div>
 <div><h4>CONTACT</h4><ul><li><a href="tel:{PHONE_T}">{PHONE_D}</a></li><li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="https://www.jdtunneling.com" target="_blank" rel="noopener">www.jdtunneling.com</a></li><li>Dallas, Texas</li></ul></div>
 </div>
@@ -841,6 +841,99 @@ def not_found():
 </div></section>
 ''' + band() + contact() + footer()
 
+def privacy_page():
+    mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+    tel = f'<a href="tel:{PHONE_T}">{PHONE_D}</a>'
+    body = f'''
+<section class="phero">{phero_img('crew-trench')}<div class="wrap">
+<p class="crumbs mono"><a href="/">Home</a> / Privacy Policy</p>
+<span class="mono kicker">JD Excavation · Dallas, Texas</span>
+<h1 style="margin-top:16px">Privacy <span class="hl">Policy</span></h1>
+<p class="lead">How JD Excavation handles information when you visit jdexcavations.com or contact us for a free quote.</p>
+</div></section>
+
+<section class="light"><div class="wrap"><article class="legal">
+<p class="legal-meta mono">Effective date: December 22, 2026 · Last updated: December 22, 2026</p>
+<p>This Privacy Policy explains what information JD Excavation (“JD Excavation,” “we,” “us”) collects through <a href="https://jdexcavations.com/">jdexcavations.com</a>, how it is used, and the choices you have. JD Excavation provides excavation, tunneling, directional boring, and underground utility services in Dallas, Texas and the surrounding Dallas–Fort Worth counties (Dallas, Rockwall, Tarrant, Kaufman, Collin, Ellis, Denton, and Johnson).</p>
+
+<h2>1. Information you provide directly</h2>
+<p>You can contact us by phone, WhatsApp, email, the quote form, or the chat window on this site. Depending on how you reach us, we may receive:</p>
+<ul>
+<li><b>Quote form.</b> The “Request a free quote” form asks for your name and phone number (required), the service you need, your county, and project details (for example, the address, type of work, and timeline). The form does not send this information to our website. When you press <b>Send via WhatsApp</b>, the details are placed into a WhatsApp message that opens in WhatsApp for you to review and send. When you press <b>Send by email</b>, the details are placed into an email to {EMAIL} that opens in your email app for you to review and send. We only receive the information if you actually send that WhatsApp message or email. As the form notes, nothing entered in it is stored on this site.</li>
+<li><b>Phone calls</b> to {PHONE_D}, including your phone number and anything you tell us.</li>
+<li><b>WhatsApp messages</b>, including your WhatsApp number, profile name, and the content you send.</li>
+<li><b>Emails</b> to {EMAIL}, including your email address and the content of your message.</li>
+<li><b>Chat messages</b> typed into the chat window on this site, including any contact details you choose to share there.</li>
+</ul>
+<p>Please avoid sending sensitive information (such as financial account numbers) through the form, WhatsApp, email, or chat.</p>
+
+<h2>2. Information collected automatically</h2>
+<p>When you visit the site, some information is collected automatically by analytics and measurement tools that are loaded through Google Tag Manager:</p>
+<ul>
+<li><b>Google Tag Manager</b> (container GTM-599JSR5J) loads the measurement tools below on every page of the site.</li>
+<li><b>Google Analytics 4</b> (G-YGL764GDDF) collects information such as the pages you visit, the page that referred you, your approximate location, and device and browser information, and uses cookies to recognize browsers and sessions. It also records contact-related interactions as events, including clicks on our phone number (<code>click_phone</code>), clicks on “Send by email” (<code>click_send_email</code>), quote form submissions through WhatsApp (<code>submit_quote_whatsapp</code>), and clicks on the “Free estimates” WhatsApp badge (<code>click_free_estimate</code>). Google Analytics on this site is also configured with enhanced measurement (such as scrolls, outbound link clicks, and form interactions) and with automatic collection of user-provided data, which can detect contact details such as an email address, phone number, or address entered into forms on the site.</li>
+<li><b>Microsoft Clarity</b> (project zngrl714uf) records how visitors interact with the pages, such as clicks, scrolling, and mouse movement, to produce usage statistics and session insights, and uses cookies for this purpose.</li>
+<li><b>Chat window (WebLab chatbot).</b> Every page loads a chat widget provided by WebLab and hosted on Render (weblab-chatbot-backend-dxxn.onrender.com). As part of loading it, the widget service receives technical request information and the address of the page you are on and the referring page. Messages you send in the chat are processed by that service so we can respond.</li>
+<li><b>Hosting and server logs.</b> Like most websites, our hosting provider (Hostinger) may keep standard server logs, such as IP address, browser type, requested pages, and date and time, for security and operation.</li>
+<li><b>Browser storage.</b> The site saves your light or dark mode preference in your browser’s local storage (key <code>jd-theme</code>). This stays on your device and is not sent to us. Fonts, images, and scripts of the site itself are served from jdexcavations.com.</li>
+</ul>
+
+<h2>3. Third-party services and external media</h2>
+<p>Some parts of the site rely on services operated by other companies. When your browser loads content from them, or when you use them to contact us, they receive technical information such as your IP address and browser details, and they handle data under their own privacy policies:</p>
+<ul>
+<li><b>WhatsApp (Meta)</b> — used for WhatsApp links, the “Free estimates” badge, and quote form submissions sent via WhatsApp.</li>
+<li><b>Google Tag Manager and Google Analytics</b> (Google) — tag management and website analytics.</li>
+<li><b>Microsoft Clarity</b> (Microsoft) — usage analytics and session insights.</li>
+<li><b>WebLab chatbot on Render</b> — the chat window shown on the site.</li>
+<li><b>Dropbox</b> — recent project photos and videos on our <a href="/projects/">Projects</a> page are loaded from a shared Dropbox folder, so your browser contacts Dropbox to display them.</li>
+<li><b>External links</b> — the site links to our related website <a href="https://www.jdtunneling.com" target="_blank" rel="noopener">www.jdtunneling.com</a> and to WhatsApp. We are not responsible for the privacy practices of websites or apps we link to.</li>
+</ul>
+
+<h2>4. How we use information</h2>
+<ul>
+<li>To respond to your quote requests and questions, prepare estimates, and schedule and carry out work.</li>
+<li>To communicate with you about your project by phone, WhatsApp, or email.</li>
+<li>To understand how visitors use the site and which contact options they use, so we can improve the site and our service.</li>
+<li>To keep the site secure and working properly, and to comply with legal obligations.</li>
+</ul>
+
+<h2>5. Data sharing</h2>
+<p>We do not sell your personal information. We share information only with the service providers and tools needed to operate the website or to respond to your requests (such as those listed above), when you ask us to, or when required by law or to protect our rights, our customers, or the safety of others.</p>
+
+<h2>6. Data retention and security</h2>
+<p>We keep inquiry information (such as calls, messages, and emails) for as long as needed to respond to you, manage your project, keep normal business records, or meet legal requirements, and then delete it or stop using it. Analytics data is retained according to the settings and policies of Google Analytics and Microsoft Clarity. We use reasonable measures to protect the information we receive, but no method of transmission or storage is completely secure.</p>
+
+<h2>7. Your choices and privacy rights</h2>
+<ul>
+<li><b>Cookies.</b> You can block or delete cookies in your browser settings. The site will still work, although some analytics features may not.</li>
+<li><b>Google Analytics.</b> You can opt out of Google Analytics across websites with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.</li>
+<li><b>Contact preferences.</b> The quote form only shares your details if you choose to send the WhatsApp message or email, and you can always contact us by phone instead.</li>
+<li><b>Access, correction, and deletion.</b> You can ask us what inquiry information we have about you, and ask us to correct or delete it, by emailing {mail} or calling {tel}. We will respond to reasonable requests. If you are a Texas resident, you can make the same requests through these contact details.</li>
+</ul>
+
+<h2>8. Children’s privacy</h2>
+<p>This site is intended for adults looking for excavation and utility services. It is not directed to children under 13, and we do not knowingly collect personal information from children. If you believe a child has sent us personal information, please contact us and we will delete it.</p>
+
+<h2>9. Updates to this policy</h2>
+<p>We may update this Privacy Policy when the site, the tools it uses, or our practices change. When we do, we will post the updated version on this page and change the “Last updated” date above.</p>
+
+<h2>10. Contact us</h2>
+<p>If you have questions about this Privacy Policy or about your information, contact JD Excavation:</p>
+<ul class="legal-contact">
+<li>Phone: {tel}</li>
+<li>Email: {mail}</li>
+<li>WhatsApp: <a href="https://wa.me/{WA}" target="_blank" rel="noopener">Message the crew</a></li>
+<li>Location: Dallas, Texas</li>
+</ul>
+</article></div></section>
+'''
+    return head(
+        'Privacy Policy | JD Excavation, Dallas, TX',
+        'Read how JD Excavation handles information from visitors and quote requests on jdexcavations.com, including WhatsApp, email, analytics, and your choices.',
+        '/privacy-policy/',
+        crumbs=[('Home', '/'), ('Privacy Policy', '/privacy-policy/')],
+    ) + header('') + body + footer()
+
 def write_favicon():
     src = os.path.join(OUT, 'assets', 'img', 'favicon.png')
     dst = os.path.join(OUT, 'favicon.ico')
@@ -854,8 +947,9 @@ pages = {
     'projects/index.html': projects(),
     'contact/index.html': contact_page(),
     '404.html': not_found(),
+    'privacy-policy/index.html': privacy_page(),
 }
-sitemap_urls = ['/', '/about/', '/services/', '/projects/', '/contact/']
+sitemap_urls = ['/', '/about/', '/services/', '/projects/', '/contact/', '/privacy-policy/']
 
 for t, _d, _i in SERVICES_ALL:
     s = slug(t)

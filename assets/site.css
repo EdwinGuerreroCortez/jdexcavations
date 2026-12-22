@@ -505,3 +505,16 @@ body:has(.lb.open) > :is(iframe#chatbot_de7cf6a0-39f8-4ef9-a8e5-b0cbdbe0be27, #c
 
 .masonry a.vcard{background:radial-gradient(circle at 50% 45%,#26282e,#121316)}
 .masonry a.vcard video{opacity:1}
+
+/* Privacy Policy page */
+.legal{max-width:820px;margin-inline:auto}
+.legal .legal-meta{color:var(--accent-text);margin-bottom:22px}
+.legal h2{font-size:clamp(22px,2.6vw,30px);margin:40px 0 14px}
+.legal p{margin-top:12px;color:#3f4147}
+.legal ul{margin:12px 0 0;padding-left:22px;display:grid;gap:10px;color:#3f4147}
+.legal li::marker{color:var(--accent-text)}
+.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.legal a:hover{color:var(--accent-text)}
+.legal code{font-family:var(--mono);font-size:.85em;overflow-wrap:anywhere}
+.legal .legal-contact{list-style:none;padding-left:0}
+.f-grid a[href="/privacy-policy/"]{white-space:nowrap}
